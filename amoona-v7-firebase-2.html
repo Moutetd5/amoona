@@ -1,0 +1,3425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امونه — سوق العقارات العراقي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --surface2: #eaeaed;
+    --border: #d8d8e0;
+    --gold: #b8860b;
+    --gold2: #d4a017;
+    --gold-dim: rgba(184,134,11,0.10);
+    --text: #1a1a2e;
+    --text-dim: #888899;
+    --text-mid: #555566;
+    --accent: #b8860b;
+    --green: #1a9e6a;
+    --red: #cc3333;
+    --blue: #2a6fd4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+  .logo-sep { color: rgba(201,168,76,0.35); font-weight: 300; font-size: 1rem; margin: 0 0.1rem; } .logo-sub { color: var(--text-mid); font-weight: 400; font-size: 1rem; letter-spacing: 0.5px; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface2); }
+
+  .nav-actions { display: flex; gap: 0.6rem; align-items: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.22s;
+    text-decoration: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-mid);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text-dim); background: var(--surface2); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #0a0c10;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.25);
+  }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(201,168,76,0.35); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 60px;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 1rem;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 100px;
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.6s 0.3s ease both;
+  }
+  .btn-hero {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    animation: fadeDown 0.6s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .stat-label { font-size: 0.82rem; color: var(--text-dim); margin-top: 0.2rem; }
+
+  /* ===== SEARCH BAR ===== */
+  .search-section {
+    padding: 0 2rem 5rem;
+    display: flex;
+    justify-content: center;
+  }
+  .search-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 860px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .search-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .tab {
+    padding: 0.45rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--text-dim);
+  }
+  .tab.active { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .tab:hover:not(.active) { color: var(--text); background: var(--surface2); }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 0.75rem;
+    align-items: end;
+  }
+  .search-field label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .search-field select,
+  .search-field input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .search-field select:focus,
+  .search-field input:focus { border-color: var(--gold); }
+  .search-field select option { background: var(--surface2); }
+
+  .btn-search {
+    padding: 0.65rem 1.8rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #0a0c10;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-search:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+
+  /* ===== SECTION ===== */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+  }
+  .section-title span { color: var(--gold); }
+  .section-sub { color: var(--text-dim); font-size: 0.88rem; margin-top: 0.3rem; }
+
+  /* ===== PROPERTY CARDS ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .prop-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.28s;
+    cursor: pointer;
+    position: relative;
+  }
+  .prop-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+
+  .prop-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: var(--surface2);
+    position: relative;
+  }
+
+  .prop-img-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+  }
+
+  .prop-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 0.3rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .badge-sell { background: rgba(201,168,76,0.9); color: #0a0c10; }
+  .badge-rent { background: rgba(46,204,138,0.9); color: #0a0c10; }
+
+  .prop-fav {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .prop-fav:hover { transform: scale(1.1); }
+
+  .prop-body { padding: 1.1rem; }
+
+  .prop-type {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+  }
+
+  .prop-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+
+  .prop-location {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-dim);
+    font-size: 0.83rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .prop-specs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  .spec {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--text-mid);
+  }
+
+  .prop-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .prop-price {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .prop-price small {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-weight: 400;
+    display: block;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .prop-actions {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .btn-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.48rem 0.9rem;
+    background: #25D366;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.2s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-contact:hover { background: #1ebe5d; transform: translateY(-1px); }
+  .btn-chat-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.48rem 0.9rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-chat-inner:hover { background: var(--gold-dim); color: var(--gold); border-color: rgba(201,168,76,0.3); }
+
+  /* ===== CATEGORIES ===== */
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .cat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .cat-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: var(--surface2);
+    transform: translateY(-3px);
+  }
+  .cat-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+  .cat-name { font-size: 0.9rem; font-weight: 700; }
+  .cat-count { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem; }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .step {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    position: relative;
+  }
+  .step-num {
+    width: 52px; height: 52px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin: 0 auto 1.2rem;
+  }
+  .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
+
+  /* ===== ADD PROPERTY MODAL ===== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(20px);
+    transition: transform 0.25s;
+  }
+  .overlay.open .modal { transform: translateY(0); }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.8rem;
+  }
+  .modal-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+  }
+  .modal-close {
+    width: 36px; height: 36px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    transition: all 0.2s;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--text-mid);
+    margin-bottom: 0.45rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem 0.95rem;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.08); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-group select option { background: var(--surface2); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .type-toggle {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .type-btn {
+    flex: 1;
+    padding: 0.65rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-dim);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .type-btn.active {
+    background: var(--gold-dim);
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold);
+  }
+
+  .upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .upload-area:hover { border-color: rgba(201,168,76,0.4); background: var(--gold-dim); }
+  .upload-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .upload-text { font-size: 0.85rem; color: var(--text-dim); }
+
+  /* Image previews grid */
+  .img-previews {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .img-preview-wrap {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+  }
+  .img-preview-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .img-preview-wrap .main-badge {
+    position: absolute;
+    bottom: 4px; right: 4px;
+    background: var(--gold);
+    color: #0a0c10;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .img-remove {
+    position: absolute;
+    top: 4px; left: 4px;
+    width: 22px; height: 22px;
+    background: rgba(224,91,91,0.9);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .img-remove:hover { background: var(--red); }
+  .upload-more {
+    aspect-ratio: 1;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .upload-more:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+  .upload-more span { font-size: 0.65rem; margin-top: 3px; }
+
+  /* ===== CARD SLIDER ===== */
+  .prop-slider {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface2);
+  }
+  .slider-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .slider-track img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .slider-track .slide-placeholder {
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: all 0.2s;
+    opacity: 0;
+  }
+  .prop-slider:hover .slider-btn { opacity: 1; }
+  .slider-btn:hover { background: rgba(201,168,76,0.8); }
+  .slider-prev { right: 8px; }
+  .slider-next { left: 8px; }
+  .slider-dots {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    z-index: 2;
+  }
+  .slider-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .slider-dot.active { background: var(--gold); width: 14px; border-radius: 3px; }
+
+  .btn-submit {
+    width: 100%;
+    padding: 0.85rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #0a0c10;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.2s;
+  }
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.3); }
+
+  /* ===== SUCCESS ===== */
+  .success-msg {
+    text-align: center;
+    padding: 2rem;
+    display: none;
+  }
+  .success-msg.show { display: block; }
+  .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .success-msg h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .success-msg p { color: var(--text-dim); font-size: 0.9rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .footer.logo-sep { color: rgba(201,168,76,0.35); font-weight: 300; font-size: 1rem; margin: 0 0.1rem; } .logo-sub { color: var(--text-mid); font-weight: 400; font-size: 1rem; letter-spacing: 0.5px; }
+  footer p { color: var(--text-dim); font-size: 0.85rem; }
+
+  /* ===== PROVINCE TABS ===== */
+  .province-tabs-wrapper {
+    position: relative;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .province-tabs-scroll {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .province-tabs-scroll::-webkit-scrollbar { display: none; }
+
+  .ptab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.8rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .ptab:hover { color: var(--text); }
+  .ptab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .ptab-icon { font-size: 1.1rem; }
+  .ptab-count {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    background: var(--surface2);
+    padding: 1px 6px;
+    border-radius: 20px;
+    min-width: 18px;
+    text-align: center;
+  }
+  .ptab.active .ptab-count { background: var(--gold-dim); color: var(--gold); }
+
+  .offer-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .offer-tabs { display: flex; gap: 0.4rem; }
+  .otab {
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.2s;
+  }
+  .otab.active { background: var(--gold-dim); color: var(--gold); border-color: rgba(201,168,76,0.35); }
+  .otab:hover:not(.active) { color: var(--text); background: var(--surface2); }
+
+  .empty-province {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--text-dim);
+  }
+  .empty-province .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .empty-province h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-mid); margin-bottom: 0.5rem; }
+  .empty-province p { font-size: 0.88rem; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .cards-grid { animation: fadeIn 0.3s ease; }
+
+  /* ===== NOTIFICATION ===== */
+  .notif {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--green);
+    color: #0a0c10;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 300;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+  }
+  .notif.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width: 768px) {
+    .search-row { grid-template-columns: 1fr; }
+    .search-row .btn-search { grid-column: 1/-1; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; height: 60px; }
+    .logo { font-size: 1.2rem; }
+    .logo-sub { display: none; }
+    .logo-sep { display: none; }
+    .nav-actions { gap: 0.4rem; }
+    .btn { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+    .hero { padding: 80px 1rem 40px; }
+    .hero h1 { font-size: clamp(1.8rem, 8vw, 3rem); }
+    .hero p { font-size: 0.9rem; }
+    .hero-stats { flex-direction: row; gap: 0; width: 100%; }
+    .stat { flex: 1; padding: 1rem 0.5rem; }
+    .stat-num { font-size: 1.4rem; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .btn-hero { width: 100%; justify-content: center; }
+    .cats-grid { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid { grid-template-columns: 1fr; }
+    .search-card { border-radius: 14px; padding: 1rem; }
+    .modal { padding: 1.2rem; border-radius: 14px; }
+    section { padding: 3rem 1rem; }
+  }
+  @media(max-width: 400px) {
+    .cats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ===== BOTTOM NAV (mobile) ===== */
+  .bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 150;
+    background: rgba(255,255,255,0.99);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 0.5rem 0 0.7rem;
+  }
+  .bottom-nav-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .bnav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    cursor: pointer;
+    padding: 0.3rem 0.8rem;
+    border-radius: 10px;
+    transition: all 0.2s;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'Cairo', sans-serif;
+    position: relative;
+  }
+  .bnav-item.active { color: var(--gold); }
+  .bnav-icon { font-size: 1.3rem; line-height: 1; }
+  .bnav-label { font-size: 0.62rem; font-weight: 600; }
+  .bnav-add {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    color: #0a0c10;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    border: none;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    margin-top: -12px;
+    transition: all 0.2s;
+  }
+  .bnav-add:hover { transform: scale(1.08); }
+  .bnav-badge {
+    position: absolute;
+    top: 0; right: 4px;
+    background: var(--red);
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 700;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== PROFILE PANEL ===== */
+  .side-panel {
+    position: fixed;
+    top: 0; bottom: 0;
+    width: min(420px, 100vw);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    z-index: 300;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+  }
+  .side-panel.open { transform: translateX(0); }
+  .side-panel-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 299;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .side-panel-backdrop.open { opacity: 1; pointer-events: all; }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: var(--surface);
+    z-index: 2;
+  }
+  .panel-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.2rem; font-weight: 900;
+  }
+  .panel-close {
+    width: 34px; height: 34px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1rem; color: var(--text-dim);
+    transition: all 0.2s; border: none;
+  }
+  .panel-close:hover { color: var(--text); background: var(--border); }
+
+  /* Profile card inside panel */
+  .profile-hero {
+    padding: 2rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(180deg, var(--surface2) 0%, var(--surface) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .profile-name {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.3rem; font-weight: 900;
+    margin-bottom: 0.2rem;
+  }
+  .profile-email { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 0.8rem; }
+
+  .profile-badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.3rem 0.85rem;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    font-size: 0.75rem; color: var(--gold); font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+
+  .profile-stats-row {
+    display: flex; gap: 0;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .pstat {
+    flex: 1; padding: 0.75rem 0.5rem;
+    text-align: center;
+    border-left: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .pstat:last-child { border-left: none; }
+  .pstat:hover { background: var(--surface2); }
+  .pstat-num { font-family: 'Tajawal', sans-serif; font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+  .pstat-label { font-size: 0.68rem; color: var(--text-dim); margin-top: 0.1rem; }
+
+  /* Completion bar */
+  .completion-wrap { width: 100%; margin-top: 0.5rem; }
+  .completion-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.4rem; }
+  .completion-bar { height: 6px; background: var(--border); border-radius: 10px; overflow: hidden; }
+  .completion-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2)); border-radius: 10px; transition: width 0.6s ease; }
+
+  .profile-actions { display: flex; gap: 0.6rem; width: 100%; margin-top: 1rem; }
+  .profile-actions .btn { flex: 1; justify-content: center; }
+
+  /* Profile menu items */
+  .profile-menu { padding: 1rem 1.2rem; }
+  .pmenu-section-title {
+    font-size: 0.72rem; font-weight: 700; color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 0.5rem 0.4rem 0.6rem; margin-bottom: 0.2rem;
+  }
+  .pmenu-item {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 0.85rem 0.8rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-mid);
+    font-size: 0.9rem; font-weight: 600;
+    border: none; background: none; width: 100%;
+    font-family: 'Cairo', sans-serif;
+    text-align: right;
+  }
+  .pmenu-item:hover { background: var(--surface2); color: var(--text); }
+  .pmenu-item.danger:hover { background: rgba(224,91,91,0.1); color: var(--red); }
+  .pmenu-icon { font-size: 1.1rem; width: 28px; display: flex; align-items: center; justify-content: center; }
+  .pmenu-arrow { margin-right: auto; color: var(--text-dim); font-size: 0.8rem; }
+
+  /* ===== CHAT PANEL ===== */
+  .chat-panel {
+    right: 0; left: auto;
+    border-left: 1px solid var(--border);
+    border-right: none;
+    transform: translateX(100%);
+  }
+  .chat-panel.open { transform: translateX(0); }
+
+  .chat-search {
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 57px;
+    background: var(--surface);
+  }
+  .chat-search-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.55rem 0.9rem;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+  }
+  .chat-search-input:focus { border-color: var(--gold); }
+
+  .chat-filter-row {
+    display: flex; gap: 0.4rem;
+    padding: 0.7rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chat-filter-row::-webkit-scrollbar { display: none; }
+  .cf-btn {
+    padding: 0.35rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.78rem; font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Cairo', sans-serif;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .cf-btn.active { background: var(--gold-dim); color: var(--gold); border-color: rgba(201,168,76,0.3); }
+
+  .chat-empty {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 3rem 1.5rem; text-align: center; color: var(--text-dim);
+  }
+  .chat-empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.6; }
+  .chat-empty h3 { font-size: 1rem; font-weight: 700; color: var(--text-mid); margin-bottom: 0.4rem; }
+  .chat-empty p { font-size: 0.83rem; line-height: 1.6; }
+
+  .chat-verify-banner {
+    margin: 1rem 1.2rem;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chat-verify-banner:hover { border-color: rgba(201,168,76,0.4); }
+  .cvb-icon { font-size: 2rem; flex-shrink: 0; }
+  .cvb-title { font-size: 0.88rem; font-weight: 700; color: var(--gold); margin-bottom: 0.2rem; }
+  .cvb-sub { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+  .cvb-arrow { margin-right: auto; color: var(--gold); font-size: 0.9rem; }
+
+  .member-tag {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.25rem 0.8rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.73rem; color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Login modal */
+  @media(max-width: 768px) {
+    .bottom-nav { display: block; }
+    body { padding-bottom: 70px; }
+    .notif { bottom: 80px; }
+  }
+
+  .login-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .login-overlay.open { opacity: 1; pointer-events: all; }
+  .login-modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%; max-width: 400px;
+    transform: translateY(20px);
+    transition: transform 0.25s;
+  }
+  .login-overlay.open .login-modal { transform: translateY(0); }
+  .login-input {
+    width: 100%; background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.7rem 0.95rem; color: var(--text);
+    font-family: 'Cairo', sans-serif; font-size: 0.9rem;
+    outline: none; margin-bottom: 0.8rem;
+    transition: border-color 0.2s;
+  }
+  .login-input:focus { border-color: var(--gold); }
+  .login-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .login-tab {
+    flex: 1; padding: 0.5rem; background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-dim); font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .login-tab.active { background: var(--gold-dim); color: var(--gold); border-color: rgba(201,168,76,0.3); }
+</style>
+
+<style>
+:root{
+  --bg:#ffffff !important;
+  --surface:#ffffff !important;
+  --surface2:#ffffff !important;
+}
+body::before,.hero-glow{display:none !important;}
+nav,.search-card,.prop-card,.cat-card,.how-section,.modal,footer,
+.profile-hero,.panel-header,.side-panel,.login-modal,#listings{
+  background:#ffffff !important;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">امونه <span class="logo-sep">·</span><span class="logo-sub">سوق العقارات</span></div>
+  <ul class="nav-links">
+    <li><a href="#listings">الإعلانات</a></li>
+    <li><a href="#categories">الفئات</a></li>
+    <li><a href="#how">كيف يعمل</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" onclick="openLogin()">دخول</button>
+    <button class="btn btn-gold" onclick="openModal()">+ أضف عقارك</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">🏡 سوق العقارات العراقي</div>
+  <h1>ابحث عن <em>عقارك المثالي</em><br>أو أعلن عنه مجاناً</h1>
+  <p>منصة مفتوحة تجمع البائعين والمستأجرين والمشترين — بيوت، شقق، أراضي، محلات تجارية.</p>
+  <div class="hero-actions">
+    <button class="btn btn-gold btn-hero" onclick="openModal()">📤 أضف عقارك الآن</button>
+    <button class="btn btn-ghost btn-hero" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">🔍 تصفح الإعلانات</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" id="stat-total">—</div>
+      <div class="stat-label">عقار معلن</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">١٨</div>
+      <div class="stat-label">محافظة مغطاة</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-cities">—</div>
+      <div class="stat-label">مدينة نشطة</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-card">
+    <div class="search-tabs">
+      <button class="tab active" onclick="setTab(this,'all')">الكل</button>
+      <button class="tab" onclick="setTab(this,'sell')">للبيع</button>
+      <button class="tab" onclick="setTab(this,'rent')">للإيجار</button>
+    </div>
+    <div class="search-row">
+      <div class="search-field">
+        <label>المحافظة</label>
+        <select id="s-city">
+          <option value="">كل المحافظات</option>
+          <option>بغداد</option>
+          <option>البصرة</option>
+          <option>نينوى</option>
+          <option>أربيل</option>
+          <option>النجف</option>
+          <option>كربلاء</option>
+          <option>السليمانية</option>
+          <option>الأنبار</option>
+          <option>ذي قار</option>
+          <option>بابل</option>
+          <option>ديالى</option>
+          <option>صلاح الدين</option>
+          <option>كركوك</option>
+          <option>واسط</option>
+          <option>ميسان</option>
+          <option>المثنى</option>
+          <option>القادسية</option>
+          <option>دهوك</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>نوع العقار</label>
+        <select id="s-type">
+          <option value="">كل الأنواع</option>
+          <option>بيت</option>
+          <option>شقة</option>
+          <option>قطعة أرض</option>
+          <option>محل تجاري</option>
+          <option>مزرعة</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>الحي / المنطقة</label>
+        <input type="text" id="s-area" placeholder="مثال: الكرادة، الزهور...">
+      </div>
+      <button class="btn-search" onclick="doSearch()">🔍 بحث</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-title">تصفح حسب <span>الفئة</span></div>
+        <div class="section-sub">اختر نوع العقار اللي تدور عليه</div>
+      </div>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card" onclick="filterCat('بيت')">
+        <div class="cat-icon">🏠</div>
+        <div class="cat-name">بيوت</div>
+        <div class="cat-count" id="cat-count-بيت">— عقار</div>
+      </div>
+      <div class="cat-card" onclick="filterCat('شقة')">
+        <div class="cat-icon">🏢</div>
+        <div class="cat-name">شقق</div>
+        <div class="cat-count" id="cat-count-شقة">— عقار</div>
+      </div>
+      <div class="cat-card" onclick="filterCat('قطعة أرض')">
+        <div class="cat-icon">🌿</div>
+        <div class="cat-name">قطع أراضي</div>
+        <div class="cat-count" id="cat-count-قطعة أرض">— عقار</div>
+      </div>
+      <div class="cat-card" onclick="filterCat('محل تجاري')">
+        <div class="cat-icon">🏪</div>
+        <div class="cat-name">محلات تجارية</div>
+        <div class="cat-count" id="cat-count-محل تجاري">— عقار</div>
+      </div>
+      <div class="cat-card" onclick="filterCat('مزرعة')">
+        <div class="cat-icon">🌾</div>
+        <div class="cat-name">مزارع</div>
+        <div class="cat-count" id="cat-count-مزرعة">— عقار</div>
+      </div>
+      <div class="cat-card" onclick="filterCat('فيلا')">
+        <div class="cat-icon">🏰</div>
+        <div class="cat-name">فلل</div>
+        <div class="cat-count" id="cat-count-فيلا">— عقار</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section id="listings" style="background: var(--surface); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:1.5rem;">
+      <div>
+        <div class="section-title">الإعلانات حسب <span>المحافظة</span></div>
+        <div class="section-sub" id="listings-count"></div>
+      </div>
+    </div>
+
+    <!-- Province Tabs -->
+    <div class="province-tabs-wrapper">
+      <div class="province-tabs-scroll" id="province-tabs"></div>
+    </div>
+
+    <!-- Offer filter + count -->
+    <div class="offer-filter-row">
+      <div class="offer-tabs">
+        <button class="otab active" onclick="setOffer(this,'all')">الكل</button>
+        <button class="otab" onclick="setOffer(this,'sell')">🏷️ للبيع</button>
+        <button class="otab" onclick="setOffer(this,'rent')">🔑 للإيجار</button>
+      </div>
+      <div id="result-count" style="font-size:0.82rem;color:var(--text-dim);"></div>
+    </div>
+
+    <div class="cards-grid" id="cards-container"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-header" style="justify-content:center; text-align:center; display:block; margin-bottom:3rem;">
+      <div class="section-title">كيف <span>يشتغل الموقع؟</span></div>
+      <div class="section-sub" style="margin-top:0.5rem;">خطوات بسيطة تنجز اللي تريده</div>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">١</div>
+        <h3>سجّل حسابك</h3>
+        <p>أنشئ حسابك مجاناً في ثواني بدون تعقيدات</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٢</div>
+        <h3>أضف إعلانك</h3>
+        <p>اكتب تفاصيل عقارك، السعر، والعنوان وارفع الصور</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٣</div>
+        <h3>تواصل مباشر</h3>
+        <p>المهتمون يتواصلون معك مباشرة بدون وسيط</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٤</div>
+        <h3>أتمّ الصفقة</h3>
+        <p>اتفق مع الطرف الثاني وأنهِ الصفقة بكل راحة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">امونه <span>· سوق العقارات</span></div>
+  <p style="margin-top:0.5rem;">منصة عراقية لتداول العقارات بحرية وشفافية</p>
+  <p style="margin-top:1.5rem; font-size:0.78rem; color: var(--text-dim);">© 2025 امونه — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- ADD PROPERTY MODAL -->
+<div class="overlay" id="modal-overlay" onclick="closeOnBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title">📤 أضف عقارك</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div id="form-content">
+      <div class="form-group">
+        <label>نوع العرض</label>
+        <div class="type-toggle">
+          <button class="type-btn active" id="btn-sell" onclick="setOfferType('sell')">🏷️ للبيع</button>
+          <button class="type-btn" id="btn-rent" onclick="setOfferType('rent')">🔑 للإيجار</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>نوع العقار</label>
+          <select id="f-proptype">
+            <option>بيت</option>
+            <option>شقة</option>
+            <option>قطعة أرض</option>
+            <option>محل تجاري</option>
+            <option>فيلا</option>
+            <option>مزرعة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>المحافظة</label>
+          <select id="f-city">
+            <option>بغداد</option>
+            <option>البصرة</option>
+            <option>نينوى</option>
+            <option>أربيل</option>
+            <option>النجف</option>
+            <option>كربلاء</option>
+            <option>السليمانية</option>
+            <option>الأنبار</option>
+            <option>ذي قار</option>
+            <option>بابل</option>
+            <option>ديالى</option>
+            <option>صلاح الدين</option>
+            <option>كركوك</option>
+            <option>واسط</option>
+            <option>ميسان</option>
+            <option>المثنى</option>
+            <option>القادسية</option>
+            <option>دهوك</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>الحي / المنطقة</label>
+        <input type="text" id="f-area" placeholder="مثال: حي الجامعة، الكرادة...">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>السعر (دينار عراقي)</label>
+          <input type="number" id="f-price" placeholder="مثال: 150000000">
+        </div>
+        <div class="form-group">
+          <label>المساحة (م²)</label>
+          <input type="number" id="f-area2" placeholder="مثال: 200">
+        </div>
+      </div>
+
+      <div class="form-row" id="rooms-row">
+        <div class="form-group">
+          <label>عدد الغرف</label>
+          <select id="f-rooms">
+            <option>١</option><option>٢</option><option>٣</option><option>٤</option><option>٥+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>عدد الحمامات</label>
+          <select id="f-baths">
+            <option>١</option><option>٢</option><option>٣</option><option>٤+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>وصف العقار</label>
+        <textarea id="f-desc" placeholder="اكتب تفاصيل عقارك... المميزات، القريب منه، حالته..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>رقم التواصل</label>
+        <input type="tel" id="f-phone" placeholder="07X XXXX XXXX">
+      </div>
+
+      <div class="form-group">
+        <label>صور العقار <span style="color:var(--text-dim);font-weight:400;">(حتى ١٠ صور)</span></label>
+        <input type="file" id="file-input" multiple accept="image/*" style="display:none" onchange="handleImgUpload(event)">
+        <div id="upload-initial" class="upload-area" onclick="document.getElementById('file-input').click()">
+          <div class="upload-icon">📸</div>
+          <div class="upload-text">اضغط هنا لاختيار الصور من جهازك</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">JPG, PNG, WEBP مدعومة</div>
+        </div>
+        <div id="img-previews-container" class="img-previews" style="display:none"></div>
+      </div>
+
+      <button class="btn-submit" onclick="submitProperty()">🚀 نشر الإعلان</button>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon">✅</div>
+      <h3>تم نشر إعلانك بنجاح!</h3>
+      <p>إعلانك الآن ظاهر للمستخدمين — سيتواصلون معك على الرقم المسجل</p>
+      <button class="btn-submit" onclick="closeModal()" style="margin-top:1.5rem;">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- RATING MODAL -->
+<div id="rating-overlay" onclick="if(event.target===this)closeRatingModal()" style="position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;">
+  <div onclick="event.stopPropagation()" style="background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:1.5rem 1.5rem 2.5rem;font-family:'Cairo',sans-serif;box-shadow:0 -8px 40px rgba(0,0,0,0.2);">
+    <div style="width:36px;height:4px;background:#e0e0e0;border-radius:4px;margin:0 auto 1.2rem;"></div>
+    <div id="rating-modal-type" style="font-size:0.78rem;font-weight:700;color:#1976d2;margin-bottom:0.3rem;"></div>
+    <div id="rating-modal-title" style="font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:900;margin-bottom:0.3rem;color:var(--text);"></div>
+    <div id="rating-existing" style="font-size:0.75rem;color:var(--text-dim);margin-bottom:0.9rem;min-height:1rem;"></div>
+    <div style="text-align:center;margin-bottom:1rem;">
+      <div style="font-size:0.82rem;color:var(--text-mid);margin-bottom:0.6rem;">كيف تقيّم هذا؟</div>
+      <div id="rating-stars-row" style="display:flex;justify-content:center;gap:0.4rem;"></div>
+      <div style="display:flex;justify-content:space-between;padding:0 0.5rem;margin-top:0.4rem;">
+        <span style="font-size:0.7rem;color:var(--text-dim);">سيء جداً</span>
+        <span style="font-size:0.7rem;color:var(--text-dim);">ممتاز</span>
+      </div>
+    </div>
+    <textarea id="rating-comment" placeholder="أضف تعليقاً (اختياري)..." style="width:100%;padding:0.75rem;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-family:'Cairo',sans-serif;font-size:0.88rem;color:var(--text);resize:none;height:80px;outline:none;margin-bottom:1rem;"></textarea>
+    <div style="display:flex;gap:0.75rem;">
+      <button onclick="submitRating()" style="flex:1;padding:0.85rem;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0c10;font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;">إرسال التقييم ⭐</button>
+      <button onclick="closeRatingModal()" style="padding:0.85rem 1.2rem;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text-mid);font-family:'Cairo',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL — نظام جديد 3 مراحل -->
+<style>
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s;
+}
+.auth-overlay.open { opacity: 1; pointer-events: all; }
+
+.auth-box {
+  background: #fff;
+  border-radius: 22px;
+  padding: 2rem 2rem 2.2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  position: relative;
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+.auth-overlay.open .auth-box { transform: translateY(0) scale(1); }
+
+.auth-close {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-dim);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.auth-close:hover { color: var(--text); }
+
+/* Step indicator */
+.auth-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 1.8rem;
+}
+.auth-step-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  transition: all 0.3s;
+  font-family: 'Cairo', sans-serif;
+  position: relative;
+  z-index: 1;
+}
+.auth-step-dot.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-color: transparent;
+  color: #0a0c10;
+  box-shadow: 0 2px 10px rgba(201,168,76,0.35);
+}
+.auth-step-dot.done {
+  background: #e8f5e9;
+  border-color: #81c784;
+  color: #2e7d32;
+}
+.auth-step-line {
+  width: 40px; height: 2px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.auth-step-line.done { background: #81c784; }
+
+.auth-logo {
+  text-align: center;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+.auth-title {
+  text-align: center;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.auth-sub {
+  text-align: center;
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  margin-bottom: 1.6rem;
+  line-height: 1.5;
+}
+.auth-sub b { color: var(--text); }
+
+.auth-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 1rem;
+  direction: ltr;
+  text-align: left;
+}
+.auth-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+}
+.auth-input.otp-input {
+  font-size: 1.6rem;
+  letter-spacing: 0.4rem;
+  text-align: center;
+  direction: ltr;
+}
+.auth-input.pass-input {
+  direction: ltr;
+  text-align: left;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #0a0c10;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(184,134,11,0.25);
+}
+.auth-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(184,134,11,0.35); }
+.auth-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.auth-btn-ghost {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-mid);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.7rem;
+}
+.auth-btn-ghost:hover { background: var(--surface2); }
+
+.auth-msg {
+  text-align: center;
+  font-size: 0.82rem;
+  margin-top: 0.8rem;
+  min-height: 1.2rem;
+  font-family: 'Cairo', sans-serif;
+}
+.auth-msg.error { color: var(--red); }
+.auth-msg.success { color: var(--green); }
+
+.auth-resend {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.auth-resend button {
+  background: none; border: none;
+  color: var(--gold); font-weight: 700;
+  cursor: pointer; font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem; text-decoration: underline;
+}
+
+/* Password strength bar */
+.pass-strength-wrap { margin-top: -0.5rem; margin-bottom: 1rem; }
+.pass-strength-bar {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+.pass-strength-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s, background 0.3s;
+  width: 0%;
+}
+.pass-strength-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-family: 'Cairo', sans-serif;
+}
+
+/* Pass toggle eye */
+.pass-wrap { position: relative; }
+.pass-wrap .auth-input { margin-bottom: 0; }
+.pass-eye {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-dim);
+  user-select: none;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Screen transition */
+.auth-screen { display: none; }
+.auth-screen.active { display: block; }
+
+/* Fake email sent animation */
+@keyframes mailBounce {
+  0%,100%{ transform: translateY(0) rotate(-5deg); }
+  50%{ transform: translateY(-8px) rotate(5deg); }
+}
+.mail-anim { animation: mailBounce 1.2s ease infinite; display: inline-block; }
+</style>
+
+<div class="auth-overlay" id="login-overlay" onclick="if(event.target===this)closeLogin()">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeLogin()">✕</button>
+
+    <!-- Step indicator -->
+    <div class="auth-steps">
+      <div class="auth-step-dot active" id="ast-1">1</div>
+      <div class="auth-step-line" id="asl-1"></div>
+      <div class="auth-step-dot" id="ast-2">2</div>
+      <div class="auth-step-line" id="asl-2"></div>
+      <div class="auth-step-dot" id="ast-3">3</div>
+    </div>
+
+    <!-- ── SCREEN 1: البريد الإلكتروني ── -->
+    <div class="auth-screen active" id="auth-s1">
+      <div class="auth-logo">امونه</div>
+      <div class="auth-title">أدخل بريدك الإلكتروني</div>
+      <div class="auth-sub">أدخل بريدك الإلكتروني للدخول أو إنشاء حساب جديد</div>
+      <input class="auth-input" type="email" id="auth-email" placeholder="example@email.com" autocomplete="email"
+        onkeydown="if(event.key==='Enter')authStep1()">
+      <button class="auth-btn" id="auth-s1-btn" onclick="authStep1()">التالي ←</button>
+      <div class="auth-msg" id="auth-msg1"></div>
+    </div>
+
+    <!-- ── SCREEN 2: رمز التحقق ── -->
+    <div class="auth-screen" id="auth-s2">
+      <div style="text-align:center;font-size:2.5rem;margin-bottom:0.5rem;">🔑</div>
+      <div class="auth-title">أدخل كلمة المرور</div>
+      <div class="auth-sub">مرحباً! أدخل كلمة مرورك للدخول إلى<br><b id="auth-email-display"></b></div>
+      <div class="pass-wrap" style="margin-bottom:1rem;">
+        <input class="auth-input pass-input" type="password" id="auth-otp" placeholder="كلمة المرور"
+          autocomplete="current-password"
+          onkeydown="if(event.key==='Enter')authStep2()">
+        <button class="pass-eye" onclick="togglePassVis('auth-otp',this)" type="button">👁</button>
+      </div>
+      <button class="auth-btn" id="auth-s2-btn" onclick="authStep2()">دخول ←</button>
+      <div class="auth-msg" id="auth-msg2"></div>
+      <div class="auth-resend" style="margin-top:0.8rem;">
+        مستخدم جديد؟
+        <button onclick="authGoBack(3);document.getElementById('auth-s3-title').textContent='إنشاء حساب جديد';document.getElementById('auth-s3-sub').textContent='اختر كلمة مرور لحسابك في امونه';" id="resend-btn">إنشاء حساب</button>
+      </div>
+      <button class="auth-btn-ghost" onclick="authGoBack(1)">← تغيير البريد</button>
+    </div>
+
+    <!-- ── SCREEN 3: كلمة المرور ── -->
+    <div class="auth-screen" id="auth-s3">
+      <div style="text-align:center;font-size:2.2rem;margin-bottom:0.5rem;">🔐</div>
+      <div class="auth-title" id="auth-s3-title">أنشئ كلمة مرور</div>
+      <div class="auth-sub" id="auth-s3-sub">اختر كلمة مرور قوية لحسابك</div>
+      <div class="pass-wrap" style="margin-bottom:0.6rem;">
+        <input class="auth-input pass-input" type="password" id="auth-pass" placeholder="كلمة المرور"
+          autocomplete="new-password" oninput="checkPassStrength()" onkeydown="if(event.key==='Enter')authStep3()">
+        <button class="pass-eye" onclick="togglePassVis('auth-pass',this)" type="button">👁</button>
+      </div>
+      <div class="pass-strength-wrap" id="pass-strength-wrap">
+        <div class="pass-strength-bar"><div class="pass-strength-fill" id="pass-fill"></div></div>
+        <div class="pass-strength-label" id="pass-label">أدخل كلمة مرور</div>
+      </div>
+      <div class="pass-wrap" id="pass-confirm-wrap" style="margin-bottom:1rem;">
+        <input class="auth-input pass-input" type="password" id="auth-pass2" placeholder="تأكيد كلمة المرور"
+          autocomplete="new-password" onkeydown="if(event.key==='Enter')authStep3()">
+        <button class="pass-eye" onclick="togglePassVis('auth-pass2',this)" type="button">👁</button>
+      </div>
+      <button class="auth-btn" id="auth-s3-btn" onclick="authStep3()">إنشاء الحساب والدخول ✓</button>
+      <div class="auth-msg" id="auth-msg3"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROFILE PANEL BACKDROP -->
+<div class="side-panel-backdrop" id="panel-backdrop" onclick="closePanels()"></div>
+
+<!-- PROFILE PANEL -->
+<div class="side-panel" id="profile-panel">
+  <div class="panel-header">
+    <div class="panel-title">حسابي</div>
+    <button class="panel-close" onclick="closeProfilePanel()">✕</button>
+  </div>
+  <div id="profile-panel-body" style="flex:1;overflow-y:auto;">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- CHAT PANEL -->
+<div class="side-panel chat-panel" id="chat-panel">
+  <div class="panel-header">
+    <div class="panel-title">💬 رسائلي</div>
+    <button class="panel-close" onclick="closeChatPanel()">✕</button>
+  </div>
+  <div class="chat-search">
+    <input class="chat-search-input" placeholder="🔍 ابحث في الرسائل..." readonly onclick="showNotif('🔍 البحث في الرسائل قريباً')">
+  </div>
+  <div class="chat-filter-row">
+    <button class="cf-btn active">الكل</button>
+    <button class="cf-btn" onclick="activateCF(this)">بيع</button>
+    <button class="cf-btn" onclick="activateCF(this)">شراء</button>
+    <button class="cf-btn" onclick="activateCF(this)">غير مقروء</button>
+    <button class="cf-btn" onclick="activateCF(this)">المفضلة</button>
+  </div>
+
+  <div class="chat-verify-banner" onclick="showNotif('✅ ميزة التوثيق قريباً!')">
+    <div class="cvb-icon">🏅</div>
+    <div>
+      <div class="cvb-title">احصل على شارة موثوق</div>
+      <div class="cvb-sub">وثّق حسابك وزِد ظهورك — اكسب ثقة المشترين</div>
+    </div>
+    <span class="cvb-arrow">←</span>
+  </div>
+
+  <div id="chat-list" style="flex:1;overflow-y:auto;"></div>
+  <div class="chat-empty" id="chat-empty">
+    <div class="chat-empty-icon">💬</div>
+    <h3>لا يوجد رسائل حالياً</h3>
+    <p>ابدأ دردشة مع البائع من أي إعلان وستظهر محادثاتك هنا</p>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bnav-item active" onclick="scrollToTop(); setActiveNav(this)">
+      <span class="bnav-icon">🏠</span>
+      <span class="bnav-label">الرئيسية</span>
+    </button>
+    <button class="bnav-item" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'}); setActiveNav(this)">
+      <span class="bnav-icon">🔍</span>
+      <span class="bnav-label">الإعلانات</span>
+    </button>
+    <button class="bnav-add" onclick="openModal()">＋</button>
+    <button class="bnav-item" onclick="openChatPanel(); setActiveNav(this)" id="bnav-chat">
+      <span class="bnav-icon">💬</span>
+      <span class="bnav-label">رسائلي</span>
+    </button>
+    <button class="bnav-item" onclick="openProfilePanelOrLogin(); setActiveNav(this)" id="bnav-profile">
+      <span class="bnav-icon">👤</span>
+      <span class="bnav-label">حسابي</span>
+    </button>
+  </div>
+</nav>
+
+<!-- INNER CHAT MODAL -->
+<div id="inner-chat-overlay" style="
+  position:fixed;inset:0;z-index:400;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(5px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;padding:0;"
+  onclick="closeInnerChat(event)">
+  <div id="inner-chat-box" style="
+    background:#fff;width:100%;max-width:500px;
+    border-radius:20px 20px 0 0;
+    padding:0;overflow:hidden;
+    box-shadow:0 -8px 40px rgba(0,0,0,0.2);
+    transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    display:flex;flex-direction:column;max-height:85vh;
+    font-family:'Cairo',sans-serif;" onclick="event.stopPropagation()">
+    <!-- Chat Header -->
+    <div style="display:flex;align-items:center;gap:0.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:2;">
+      <div id="ic-avatar" style="width:42px;height:42px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🏠</div>
+      <div style="flex:1;min-width:0;">
+        <div id="ic-name" style="font-weight:700;font-size:0.95rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">البائع</div>
+        <div style="font-size:0.75rem;color:#25D366;font-weight:600;">● متصل الآن</div>
+      </div>
+      <a id="ic-wa-link" href="#" target="_blank" rel="noopener" style="
+        display:inline-flex;align-items:center;gap:0.3rem;
+        padding:0.4rem 0.8rem;background:#25D366;color:#fff;
+        border-radius:8px;font-size:0.78rem;font-weight:700;text-decoration:none;flex-shrink:0;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        واتساب
+      </a>
+      <button onclick="closeInnerChat()" style="width:32px;height:32px;border:none;background:var(--surface2);border-radius:8px;cursor:pointer;font-size:1rem;color:var(--text-dim);display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <!-- Property info bar -->
+    <div id="ic-prop-info" style="padding:0.7rem 1.2rem;background:var(--surface);border-bottom:1px solid var(--border);font-size:0.82rem;color:var(--text-mid);display:flex;align-items:center;gap:0.5rem;">
+      <span id="ic-prop-label" style="flex:1;font-weight:600;"></span>
+      <span id="ic-prop-price" style="color:var(--gold);font-weight:800;font-family:'Tajawal',sans-serif;"></span>
+    </div>
+    <!-- Messages area -->
+    <div id="ic-messages" style="flex:1;overflow-y:auto;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:0.7rem;min-height:180px;">
+      <!-- Auto greeting -->
+      <div style="align-self:flex-start;max-width:80%;">
+        <div style="background:var(--surface);border:1px solid var(--border);padding:0.6rem 0.9rem;border-radius:0 12px 12px 12px;font-size:0.88rem;line-height:1.5;color:var(--text);">
+          أهلاً! 👋 يشرفني استفسارك عن هذا العقار. كيف أقدر أساعدك؟
+        </div>
+        <div style="font-size:0.68rem;color:var(--text-dim);margin-top:0.2rem;padding-right:0.3rem;">البائع • الآن</div>
+      </div>
+    </div>
+    <!-- Quick replies -->
+    <div style="padding:0.6rem 1rem;border-top:1px solid var(--border);display:flex;gap:0.4rem;flex-wrap:wrap;background:#fff;">
+      <button onclick="sendQuick('كم السعر النهائي؟')" style="padding:0.35rem 0.75rem;background:var(--surface);border:1px solid var(--border);border-radius:20px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--text-mid);transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-mid)'">💰 كم السعر النهائي؟</button>
+      <button onclick="sendQuick('هل العقار متاح للمعاينة؟')" style="padding:0.35rem 0.75rem;background:var(--surface);border:1px solid var(--border);border-radius:20px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--text-mid);transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-mid)'">👁️ هل يمكن المعاينة؟</button>
+      <button onclick="sendQuick('هل السعر قابل للتفاوض؟')" style="padding:0.35rem 0.75rem;background:var(--surface);border:1px solid var(--border);border-radius:20px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--text-mid);transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-mid)'">🤝 قابل للتفاوض؟</button>
+    </div>
+    <!-- Input area -->
+    <div style="padding:0.75rem 1rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;align-items:center;background:#fff;">
+      <input id="ic-input" type="text" placeholder="اكتب رسالتك..." style="
+        flex:1;background:var(--surface);border:1px solid var(--border);
+        border-radius:12px;padding:0.65rem 1rem;
+        font-family:'Cairo',sans-serif;font-size:0.9rem;
+        color:var(--text);outline:none;transition:border-color 0.2s;"
+        onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'"
+        onkeydown="if(event.key==='Enter')sendMsg()">
+      <button onclick="sendMsg()" style="
+        width:42px;height:42px;border-radius:50%;
+        background:linear-gradient(135deg,var(--gold),var(--gold2));
+        border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+        font-size:1.1rem;flex-shrink:0;transition:all 0.2s;box-shadow:0 3px 12px rgba(201,168,76,0.3);"
+        onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="
+  position:fixed;inset:0;z-index:500;
+  background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.25s;" onclick="closeLightbox()">
+  <style>
+    #lightbox.open { opacity:1!important; pointer-events:all!important; }
+  </style>
+  <button onclick="event.stopPropagation();closeLightbox()" style="
+    position:absolute;top:1.2rem;left:1.2rem;
+    width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+    color:white;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
+  <div id="lb-counter" style="position:absolute;top:1.4rem;right:50%;transform:translateX(50%);
+    color:rgba(255,255,255,0.6);font-size:0.85rem;"></div>
+  <div style="position:relative;max-width:900px;width:100%;display:flex;align-items:center;gap:1rem;" onclick="event.stopPropagation()">
+    <button onclick="lbStep(1)" style="
+      width:44px;height:44px;border-radius:50%;flex-shrink:0;
+      background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+      color:white;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:all 0.2s;">›</button>
+    <img id="lb-img" src="" style="
+      flex:1;max-height:70vh;width:100%;object-fit:contain;border-radius:12px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+    <button onclick="lbStep(-1)" style="
+      width:44px;height:44px;border-radius:50%;flex-shrink:0;
+      background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+      color:white;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:all 0.2s;">‹</button>
+  </div>
+  <div id="lb-thumbs" onclick="event.stopPropagation()" style="
+    display:flex;gap:0.5rem;margin-top:1rem;overflow-x:auto;
+    max-width:900px;width:100%;padding:0.5rem 0;"></div>
+</div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+// ===== FIREBASE CONFIG =====
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, query, orderBy, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+         onAuthStateChanged, signOut, updatePassword, sendPasswordResetEmail }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey:            "AIzaSyC6ui0RTw4Pt3IrAFe8Kq1D98ACtvxAAxw",
+  authDomain:        "amoona-a721c.firebaseapp.com",
+  projectId:         "amoona-a721c",
+  storageBucket:     "amoona-a721c.firebasestorage.app",
+  messagingSenderId: "1083045424167",
+  appId:             "1:1083045424167:web:b7f18c5b9572da86f9f202",
+  measurementId:     "G-6KZ8DCHPCG"
+};
+
+const app     = initializeApp(firebaseConfig);
+const db      = getFirestore(app);
+const storage = getStorage(app);
+const auth    = getAuth(app);
+
+// تصدير للنطاق العام
+window._fb = { db, storage, auth, collection, getDocs, addDoc, query, orderBy,
+               serverTimestamp, ref, uploadBytes, getDownloadURL,
+               createUserWithEmailAndPassword, signInWithEmailAndPassword,
+               onAuthStateChanged, signOut, updatePassword, sendPasswordResetEmail };
+
+// مراقبة حالة المصادقة
+onAuthStateChanged(auth, (user) => {
+  currentUser = user || null;
+  updateNavUser();
+});
+</script>
+<script>
+
+// ===== ALL 18 IRAQI PROVINCES =====
+const PROVINCES = [
+  { name:'الكل',      icon:'🇮🇶' },
+  { name:'بغداد',     icon:'🏙️' },
+  { name:'البصرة',    icon:'⚓' },
+  { name:'نينوى',     icon:'🏛️' },
+  { name:'أربيل',     icon:'🏔️' },
+  { name:'النجف',     icon:'🕌' },
+  { name:'كربلاء',    icon:'🌹' },
+  { name:'السليمانية',icon:'🌿' },
+  { name:'الأنبار',   icon:'🏜️' },
+  { name:'ذي قار',    icon:'🌾' },
+  { name:'بابل',      icon:'🗿' },
+  { name:'ديالى',     icon:'🌊' },
+  { name:'صلاح الدين',icon:'🌅' },
+  { name:'كركوك',     icon:'⛽' },
+  { name:'واسط',      icon:'🌴' },
+  { name:'ميسان',     icon:'🐟' },
+  { name:'المثنى',    icon:'🌵' },
+  { name:'القادسية',  icon:'⚔️' },
+  { name:'دهوك',      icon:'🏕️' },
+];
+
+// ===== DATA =====
+let uploadedImages = [];
+let properties = []; // تُحمَّل من Supabase
+
+const sliderState = {};
+let currentProvince = 'الكل';
+let currentOffer = 'all';
+let currentCat = null;
+
+// ===== BUILD PROVINCE TABS =====
+function buildProvinceTabs() {
+  const container = document.getElementById('province-tabs');
+  container.innerHTML = PROVINCES.map(p => {
+    const count = p.name === 'الكل'
+      ? properties.length
+      : properties.filter(x => x.city === p.name).length;
+    return `
+      <button class="ptab ${p.name === currentProvince ? 'active' : ''}"
+              onclick="selectProvince('${p.name}')">
+        <span class="ptab-icon">${p.icon}</span>
+        <span>${p.name}</span>
+        <span class="ptab-count">${count}</span>
+      </button>`;
+  }).join('');
+}
+
+function selectProvince(name) {
+  currentProvince = name;
+  currentCat = null;
+  buildProvinceTabs();
+  // scroll active tab into view
+  const tabs = document.getElementById('province-tabs');
+  const active = tabs.querySelector('.ptab.active');
+  if(active) active.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  renderCards();
+}
+
+function setOffer(el, val) {
+  currentOffer = val;
+  document.querySelectorAll('.otab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+
+// ===== IMAGE UPLOAD =====
+function handleImgUpload(e) {
+  const files = Array.from(e.target.files);
+  const remaining = 10 - uploadedImages.length;
+  const toLoad = files.slice(0, remaining);
+  if(!toLoad.length) { showNotif('⚠️ وصلت للحد الأقصى ١٠ صور'); return; }
+  toLoad.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => { uploadedImages.push(ev.target.result); renderImgPreviews(); };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function removeImg(idx) { uploadedImages.splice(idx,1); renderImgPreviews(); }
+
+function renderImgPreviews() {
+  const container = document.getElementById('img-previews-container');
+  const initial = document.getElementById('upload-initial');
+  if(uploadedImages.length === 0) { container.style.display='none'; initial.style.display='block'; return; }
+  initial.style.display = 'none';
+  container.style.display = 'grid';
+  let html = uploadedImages.map((src,i) => `
+    <div class="img-preview-wrap">
+      <img src="${src}" alt="صورة ${i+1}">
+      ${i===0?'<div class="main-badge">رئيسية</div>':''}
+      <button class="img-remove" onclick="removeImg(${i})">✕</button>
+    </div>`).join('');
+  if(uploadedImages.length < 10) html += `<button class="upload-more" onclick="document.getElementById('file-input').click()"><span style="font-size:1.4rem;">＋</span><span>إضافة</span></button>`;
+  container.innerHTML = html;
+}
+
+// ===== SLIDER =====
+function buildSlider(p) {
+  const id = p.id;
+  if(!sliderState[id]) sliderState[id] = 0;
+  const slides = p.images.length > 0
+    ? p.images.map(src => `<img src="${src}" alt="صورة عقار" loading="lazy">`)
+    : [`<div class="slide-placeholder" style="background:${p.bg}"><span style="font-size:4rem;">${p.emoji}</span></div>`];
+  const total = slides.length;
+  const dots = total > 1 ? `<div class="slider-dots">${slides.map((_,i)=>`<button class="slider-dot${i===0?' active':''}" onclick="event.stopPropagation();goSlide(${id},${i})"></button>`).join('')}</div>` : '';
+  const arrows = total > 1 ? `<button class="slider-btn slider-prev" onclick="event.stopPropagation();stepSlide(${id},-1)">&#8250;</button><button class="slider-btn slider-next" onclick="event.stopPropagation();stepSlide(${id},1)">&#8249;</button>` : '';
+  return `<div class="prop-slider" id="slider-${id}"><div class="slider-track" id="track-${id}">${slides.join('')}</div>${arrows}${dots}<div class="prop-badge ${p.offer==='sell'?'badge-sell':'badge-rent'}">${p.offer==='sell'?'للبيع':'للإيجار'}</div><button class="prop-fav" onclick="event.stopPropagation();toggleFav(this)">🤍</button></div>`;
+}
+
+function goSlide(id,idx) { const p=properties.find(x=>x.id===id); if(!p)return; sliderState[id]=(idx+Math.max(p.images.length,1))%Math.max(p.images.length,1); updateSlider(id); }
+function stepSlide(id,dir) { const p=properties.find(x=>x.id===id); if(!p)return; const t=p.images.length||1; sliderState[id]=(sliderState[id]+dir+t)%t; updateSlider(id); }
+function updateSlider(id) {
+  const track=document.getElementById(`track-${id}`); if(!track)return;
+  track.style.transform=`translateX(${sliderState[id]*100}%)`;
+  document.querySelectorAll(`#slider-${id} .slider-dot`).forEach((d,i)=>d.classList.toggle('active',i===sliderState[id]));
+}
+
+// ===== RENDER CARDS =====
+function renderCards() {
+  let list = [...properties];
+  if(currentProvince !== 'الكل') list = list.filter(p => p.city === currentProvince);
+  if(currentOffer !== 'all') list = list.filter(p => p.offer === currentOffer);
+  if(currentCat) list = list.filter(p => p.type === currentCat);
+
+  const prov = PROVINCES.find(p => p.name === currentProvince);
+  document.getElementById('listings-count').textContent =
+    currentProvince === 'الكل' ? 'جميع المحافظات العراقية' : `محافظة ${currentProvince} ${prov?.icon||''}`;
+  document.getElementById('result-count').textContent = `${list.length} إعلان`;
+
+  const c = document.getElementById('cards-container');
+  if(list.length === 0) {
+    c.innerHTML = `<div class="empty-province"><div class="empty-icon">🏚️</div><h3>لا توجد إعلانات حالياً</h3><p>كن أول من يضيف عقاراً في ${currentProvince === 'الكل' ? 'هذا التصنيف' : 'محافظة ' + currentProvince}</p></div>`;
+    return;
+  }
+  c.innerHTML = list.map(p => {
+    const rd=getPropRating(p.id);
+    const starsHtml=renderStarsDisplay(rd.avg,rd.count);
+    return `
+    <div class="prop-card" onclick="openDetail(${p.id})">
+      ${buildSlider(p)}
+      <div class="prop-body">
+        <div class="prop-type">${p.type}</div>
+        <div class="prop-title">${p.type} في ${p.area}</div>
+        <div class="prop-location">📍 ${p.city} — ${p.area}</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;" onclick="event.stopPropagation()">
+          ${starsHtml}
+          <button onclick="openRatingModal('prop',${p.id},'${p.type} في ${p.area}')" style="font-size:0.72rem;color:#1976d2;background:none;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600;padding:0;text-decoration:underline;">قيّم</button>
+        </div>
+        <div class="prop-specs">
+          <div class="spec">📐 ${p.size} م²</div>
+          ${p.rooms!=='—'?`<div class="spec">🛏️ ${p.rooms} غرف</div>`:''}
+          ${p.baths!=='—'?`<div class="spec">🚿 ${p.baths} حمام</div>`:''}
+          ${p.images.length>0?`<div class="spec">📷 ${p.images.length} صور</div>`:''}
+        </div>
+        <div class="prop-footer">
+          <div class="prop-price">${formatPrice(p.price)}<small>${p.offer==='rent'?'شهرياً':'سعر البيع'}</small></div>
+          <div class="prop-actions" onclick="event.stopPropagation()">
+            <button class="btn-chat-inner" onclick="openInnerChat(${p.id})">💬 دردشة</button>
+            <a class="btn-contact" href="https://wa.me/964${p.phone.replace(/^0/,'').replace(/\s/g,'').replace('XX','00')}" target="_blank" rel="noopener">✔ تواصل</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openDetail(id) {
+  const p = properties.find(x=>x.id===id);
+  if(!p||p.images.length===0){showNotif('لا توجد صور إضافية لهذا العقار');return;}
+  openLightbox(p,0);
+}
+
+// ===== LIGHTBOX =====
+let lbProp=null, lbIdx=0;
+function openLightbox(p,idx){lbProp=p;lbIdx=idx;document.getElementById('lightbox').classList.add('open');renderLightbox();}
+function renderLightbox(){
+  if(!lbProp)return;
+  document.getElementById('lb-img').src=lbProp.images[lbIdx];
+  document.getElementById('lb-counter').textContent=`${lbIdx+1} / ${lbProp.images.length}`;
+  document.getElementById('lb-thumbs').innerHTML=lbProp.images.map((src,i)=>`<img src="${src}" onclick="lbIdx=${i};renderLightbox()" style="width:52px;height:52px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid ${i===lbIdx?'var(--gold)':'transparent'};opacity:${i===lbIdx?1:0.55};transition:all 0.2s;flex-shrink:0;">`).join('');
+}
+function lbStep(dir){if(!lbProp)return;lbIdx=(lbIdx+dir+lbProp.images.length)%lbProp.images.length;renderLightbox();}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');lbProp=null;}
+
+function formatPrice(n) {
+  if(n>=1000000000)return(n/1000000000).toFixed(1)+' مليار د.ع';
+  if(n>=1000000)return(n/1000000).toFixed(0)+' مليون د.ع';
+  return n.toLocaleString('ar')+' د.ع';
+}
+
+function toggleFav(btn){btn.textContent=btn.textContent==='🤍'?'❤️':'🤍';showNotif(btn.textContent==='❤️'?'❤️ تمت إضافته للمفضلة':'تمت إزالته من المفضلة');}
+
+function filterCat(cat){
+  currentCat=currentCat===cat?null:cat;
+  currentProvince='الكل';
+  currentOffer='all';
+  document.querySelectorAll('.otab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.otab')[0].classList.add('active');
+  buildProvinceTabs();
+  renderCards();
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+
+function doSearch(){
+  const city=document.getElementById('s-city').value;
+  const type=document.getElementById('s-type').value;
+  const area=document.getElementById('s-area').value.trim();
+  if(city){ currentProvince=city; buildProvinceTabs(); }
+  currentCat=type||null;
+  currentOffer='all';
+  renderCards();
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+
+function setTab(el,val){ /* legacy: used by search tabs */ }
+
+// ===== MODAL =====
+function openModal(){
+  uploadedImages=[];renderImgPreviews();
+  document.getElementById('upload-initial').style.display='block';
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('form-content').style.display='block';
+  document.getElementById('success-msg').classList.remove('show');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+function closeOnBg(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+function setOfferType(type){
+  offerType=type;
+  document.getElementById('btn-sell').classList.toggle('active',type==='sell');
+  document.getElementById('btn-rent').classList.toggle('active',type==='rent');
+}
+let offerType='sell';
+
+async function submitProperty(){
+  const city=document.getElementById('f-city').value;
+  const area=document.getElementById('f-area').value.trim();
+  const price=document.getElementById('f-price').value;
+  const size=document.getElementById('f-area2').value;
+  const phone=document.getElementById('f-phone').value.trim();
+  const proptype=document.getElementById('f-proptype').value;
+  if(!area||!price||!size||!phone){showNotif('⚠️ يرجى تعبئة جميع الحقول المطلوبة');return;}
+
+  showNotif('⏳ جاري نشر الإعلان...');
+
+  const { db, collection, addDoc, serverTimestamp } = window._fb;
+
+  // الصور تُحفظ كـ Base64 مباشرة في Firestore
+  const imageUrls = uploadedImages.slice(0, 5); // حد أقصى 5 صور
+
+  try{
+    await addDoc(collection(db,'properties'),{
+      type:proptype, city, area,
+      price:parseInt(price), size:parseInt(size),
+      rooms:document.getElementById('f-rooms')?.value||'—',
+      baths:document.getElementById('f-baths')?.value||'—',
+      offer:offerType, phone,
+      description:document.getElementById('f-desc').value,
+      images:imageUrls,
+      user_id: currentUser ? currentUser.uid : null,
+      created_at: serverTimestamp()
+    });
+  }catch(error){showNotif('❌ حدث خطأ، حاول مرة ثانية'); console.error(error); return;}
+
+  await loadProperties();
+  currentProvince=city; currentOffer='all'; currentCat=null;
+  buildProvinceTabs();
+  document.getElementById('form-content').style.display='none';
+  document.getElementById('success-msg').classList.add('show');
+  renderCards();
+}
+
+// ===== AUTH SYSTEM (Firebase Email Link) =====
+let currentUser = null;
+let authEmail = '';
+let authIsNewUser = false;
+let resendCooldown = null;
+
+function openLogin() {
+  authGoBack(1);
+  document.getElementById('login-overlay').classList.add('open');
+}
+function closeLogin() {
+  document.getElementById('login-overlay').classList.remove('open');
+}
+function switchLoginTab(mode) { openLogin(); }
+
+/* ---- Step navigation ---- */
+function authGoBack(step) {
+  [1,2,3].forEach(i => {
+    document.getElementById('auth-s'+i).classList.toggle('active', i===step);
+  });
+  [1,2,3].forEach(i => {
+    const dot = document.getElementById('ast-'+i);
+    dot.classList.remove('active','done');
+    if(i < step) dot.classList.add('done'), dot.textContent='✓';
+    else if(i === step) dot.classList.add('active'), dot.textContent=i;
+    else dot.textContent=i;
+  });
+  [1,2].forEach(i => {
+    const line = document.getElementById('asl-'+i);
+    line.classList.toggle('done', i < step);
+  });
+  // Clear messages
+  ['auth-msg1','auth-msg2','auth-msg3'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){ el.textContent=''; el.className='auth-msg'; }
+  });
+}
+
+function setAuthMsg(id, text, type='error') {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'auth-msg ' + type;
+}
+
+/* ---- STEP 1: Email ---- */
+async function authStep1() {
+  const email = document.getElementById('auth-email').value.trim();
+  if(!email || !email.includes('@')) {
+    setAuthMsg('auth-msg1','⚠️ أدخل بريداً إلكترونياً صحيحاً');
+    return;
+  }
+  authEmail = email;
+  // انتقل مباشرة للخطوة 2 (كلمة المرور)
+  document.getElementById('auth-email-display').textContent = authEmail;
+  authGoBack(2);
+  setTimeout(() => document.getElementById('auth-otp').focus(), 200);
+}
+
+/* ---- STEP 2: كلمة المرور (دخول أو إنشاء حساب) ---- */
+async function authStep2() {
+  const pass = document.getElementById('auth-otp').value.trim();
+  if(pass.length < 6) {
+    setAuthMsg('auth-msg2','⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+    return;
+  }
+  const btn = document.getElementById('auth-s2-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري الدخول...';
+  setAuthMsg('auth-msg2','');
+
+  const { auth, signInWithEmailAndPassword, createUserWithEmailAndPassword } = window._fb;
+
+  try {
+    // جرّب تسجيل الدخول أولاً
+    const cred = await signInWithEmailAndPassword(auth, authEmail, pass);
+    currentUser = cred.user;
+    closeLogin();
+    updateNavUser();
+    showNotif('✅ أهلاً بك مجدداً ' + authEmail.split('@')[0] + '!');
+  } catch(e) {
+    if(e.code === 'auth/user-not-found' || e.code === 'auth/invalid-credential') {
+      // مستخدم جديد — انتقل لخطوة إنشاء الحساب
+      authIsNewUser = true;
+      window._tempPass = pass;
+      document.getElementById('auth-s3-title').textContent = 'أنشئ كلمة مرور';
+      document.getElementById('auth-s3-sub').textContent = 'مرحباً! أكّد كلمة مرورك لإنشاء حسابك';
+      document.getElementById('auth-s3-btn').textContent = 'إنشاء الحساب ✓';
+      document.getElementById('auth-pass').value = '';
+      authGoBack(3);
+    } else if(e.code === 'auth/wrong-password') {
+      setAuthMsg('auth-msg2','❌ كلمة المرور غير صحيحة');
+    } else {
+      setAuthMsg('auth-msg2','❌ ' + (e.message || 'حدث خطأ'));
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'دخول ←';
+  }
+}
+
+/* ---- STEP 3: تأكيد كلمة المرور وإنشاء الحساب ---- */
+async function authStep3() {
+  const pass = document.getElementById('auth-pass').value;
+  const pass2 = document.getElementById('auth-pass2').value;
+  if(pass.length < 6) { setAuthMsg('auth-msg3','⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return; }
+  if(pass !== pass2) { setAuthMsg('auth-msg3','⚠️ كلمتا المرور غير متطابقتين'); return; }
+
+  const btn = document.getElementById('auth-s3-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري إنشاء الحساب...';
+  setAuthMsg('auth-msg3','');
+
+  try {
+    const { auth, createUserWithEmailAndPassword } = window._fb;
+    const cred = await createUserWithEmailAndPassword(auth, authEmail, pass);
+    currentUser = cred.user;
+    closeLogin();
+    updateNavUser();
+    showNotif('🎉 أهلاً بك! تم إنشاء حسابك بنجاح');
+  } catch(e) {
+    const msg = e.code === 'auth/email-already-in-use'
+      ? '❌ هذا البريد مسجّل مسبقاً، جرّب تسجيل الدخول'
+      : '❌ ' + (e.message || 'حدث خطأ');
+    setAuthMsg('auth-msg3', msg);
+    btn.disabled = false;
+    btn.textContent = 'إنشاء الحساب ✓';
+  }
+}
+
+/* ---- إعادة إرسال رابط البريد ---- */
+async function resendOtp() {
+  document.getElementById('resend-btn').style.display = 'none';
+  try {
+    const { auth, sendSignInLinkToEmail } = window._fb;
+    const actionCodeSettings = { url: window.location.href, handleCodeInApp: true };
+    await sendSignInLinkToEmail(auth, authEmail, actionCodeSettings);
+    window.localStorage.setItem('amoonaAuthEmail', authEmail);
+    setAuthMsg('auth-msg2','✅ تم إرسال رابط جديد إلى بريدك','success');
+    startResendTimer(60);
+  } catch(e) {
+    setAuthMsg('auth-msg2','❌ تعذر إرسال الرابط، حاول لاحقاً');
+    document.getElementById('resend-btn').style.display = '';
+  }
+}
+
+function startResendTimer(seconds) {
+  clearInterval(resendCooldown);
+  const btn = document.getElementById('resend-btn');
+  const timer = document.getElementById('resend-timer');
+  btn.style.display = 'none';
+  timer.style.display = 'inline';
+  let s = seconds;
+  timer.textContent = `(${s}ث)`;
+  resendCooldown = setInterval(() => {
+    s--;
+    timer.textContent = `(${s}ث)`;
+    if(s <= 0) {
+      clearInterval(resendCooldown);
+      timer.style.display = 'none';
+      btn.style.display = 'inline';
+    }
+  }, 1000);
+}
+
+/* ---- Password strength ---- */
+function checkPassStrength() {
+  const val = document.getElementById('auth-pass').value;
+  const fill = document.getElementById('pass-fill');
+  const label = document.getElementById('pass-label');
+  let score = 0;
+  if(val.length >= 6) score++;
+  if(val.length >= 10) score++;
+  if(/[A-Z]/.test(val)) score++;
+  if(/[0-9]/.test(val)) score++;
+  if(/[^A-Za-z0-9]/.test(val)) score++;
+  const levels = [
+    {pct:'0%', color:'transparent', text:'أدخل كلمة مرور'},
+    {pct:'25%', color:'#e57373', text:'ضعيفة جداً'},
+    {pct:'45%', color:'#ff8a65', text:'ضعيفة'},
+    {pct:'65%', color:'#ffd54f', text:'متوسطة'},
+    {pct:'82%', color:'#81c784', text:'جيدة'},
+    {pct:'100%', color:'#4caf50', text:'قوية جداً ✓'},
+  ];
+  const l = levels[Math.min(score, 5)];
+  fill.style.width = l.pct;
+  fill.style.background = l.color;
+  label.textContent = l.text;
+}
+
+function togglePassVis(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if(inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁'; }
+}
+function updateNavUser() {
+  const btn = document.querySelector('.nav-actions .btn-ghost');
+  if(currentUser) {
+    btn.textContent = '👤 ' + currentUser.email.split('@')[0];
+    btn.onclick = async () => { const { auth, signOut } = window._fb; await signOut(auth); currentUser=null; btn.textContent='دخول'; btn.onclick=openLogin; showNotif('تم تسجيل الخروج'); };
+  }
+}
+// check existing session
+// حالة المصادقة تُدار الآن عبر onAuthStateChanged في Firebase module أعلاه
+
+// ===== تحميل العقارات فور فتح الصفحة =====
+loadProperties();
+async function loadProperties(){
+  const { db, collection, getDocs, query, orderBy } = window._fb;
+  try {
+    const q = query(collection(db,'properties'), orderBy('created_at','desc'));
+    const snapshot = await getDocs(q);
+    const emojis={'بيت':'🏠','شقة':'🏢','قطعة أرض':'🌿','محل تجاري':'🏪','فيلا':'🏰','مزرعة':'🌾'};
+    const bgs=['#f0f4ff','#f0fff8','#fff0f0','#f5f0ff','#fffaf0','#f0f8ff'];
+    let idx=0;
+    properties = snapshot.docs.map(doc=>{
+      const p = { id: doc.id, ...doc.data() };
+      p.desc    = p.description || '';
+      p.emoji   = emojis[p.type] || '🏠';
+      p.bg      = bgs[idx++ % bgs.length];
+      p.images  = p.images || [];
+      return p;
+    });
+  } catch(e){ console.error('loadProperties error',e); properties=[]; }
+
+  // إحصائيات
+  const totalEl=document.getElementById('stat-total');
+  const citiesEl=document.getElementById('stat-cities');
+  if(totalEl) totalEl.textContent=properties.length||'٠';
+  if(citiesEl) citiesEl.textContent=new Set(properties.map(p=>p.city)).size||'٠';
+
+  ['بيت','شقة','قطعة أرض','محل تجاري','مزرعة','فيلا'].forEach(cat=>{
+    const el=document.getElementById('cat-count-'+cat);
+    if(el) el.textContent=properties.filter(p=>p.type===cat).length+' عقار';
+  });
+
+  buildProvinceTabs();
+  renderCards();
+}
+
+function showNotif(msg){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),3000);
+}
+
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='ArrowLeft')lbStep(1);
+  if(e.key==='ArrowRight')lbStep(-1);
+  if(e.key==='Escape')closeLightbox();
+});
+
+// ===== PROFILE PANEL =====
+function openProfilePanel() {
+  renderProfileHero();
+  document.getElementById('profile-panel').classList.add('open');
+  document.getElementById('panel-backdrop').classList.add('open');
+}
+function closeProfilePanel() {
+  document.getElementById('profile-panel').classList.remove('open');
+  document.getElementById('panel-backdrop').classList.remove('open');
+}
+function openProfilePanelOrLogin() {
+  if(currentUser) openProfilePanel();
+  else { openLogin(); }
+}
+
+function renderProfileHero() {
+  const el = document.getElementById('profile-panel-body');
+  if(!currentUser) {
+    // ===== NOT LOGGED IN =====
+    el.innerHTML = `
+      <div style="padding:2rem 1.4rem;">
+        <!-- Add listing promo -->
+        <button onclick="closeProfilePanel();openModal()" style="
+          width:100%;padding:1rem;
+          background:linear-gradient(135deg,var(--gold),var(--gold2));
+          color:#0a0c10;border:none;border-radius:14px;
+          font-family:'Cairo',sans-serif;font-size:1rem;font-weight:800;
+          cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;
+          box-shadow:0 4px 20px rgba(201,168,76,0.3);margin-bottom:1.5rem;">
+          ➕ أضف إعلان
+        </button>
+
+        <!-- Account stats section -->
+        <div style="margin-bottom:1.5rem;">
+          <div style="font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:900;margin-bottom:0.2rem;">إحصائيات الحساب</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);margin-bottom:1rem;">سجّل دخولك لرؤية إحصائياتك</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem;">
+            <div style="border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center;">
+              <div style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;color:var(--text);">—</div>
+              <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">ⓘ مشاهدات الحساب</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center;">
+              <div style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;color:var(--text);">—</div>
+              <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">ⓘ مشاهدات الإعلانات</div>
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center;margin-bottom:1rem;">
+            <div style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;color:var(--text);">—</div>
+            <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">ⓘ مشاهدات السيرة الذاتية</div>
+          </div>
+          <button onclick="closeProfilePanel();openLogin()" style="
+            width:100%;padding:0.85rem;
+            background:linear-gradient(135deg,var(--gold),var(--gold2));
+            color:#0a0c10;border:none;border-radius:12px;
+            font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;
+            cursor:pointer;">
+            عرض إحصائيات الحساب
+          </button>
+        </div>
+
+        <!-- Login prompt -->
+        <div style="border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;background:var(--surface);">
+          <div style="font-size:2.5rem;margin-bottom:0.8rem;">👤</div>
+          <div style="font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:900;margin-bottom:0.5rem;">سجّل دخولك</div>
+          <div style="font-size:0.85rem;color:var(--text-dim);margin-bottom:1.2rem;line-height:1.6;">لتتمكن من إدارة إعلاناتك وتتبع إحصائياتك</div>
+          <button onclick="closeProfilePanel();openLogin()" style="
+            width:100%;padding:0.75rem;
+            background:var(--blue,#2a6fd4);
+            color:#fff;border:none;border-radius:10px;
+            font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;
+            cursor:pointer;margin-bottom:0.6rem;">
+            🔑 تسجيل الدخول
+          </button>
+          <button onclick="closeProfilePanel();switchLoginTab('signup');openLogin()" style="
+            width:100%;padding:0.75rem;
+            background:transparent;
+            color:var(--text-mid);border:1px solid var(--border);border-radius:10px;
+            font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:600;
+            cursor:pointer;">
+            ✨ إنشاء حساب جديد
+          </button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // ===== LOGGED IN =====
+  const name = currentUser.email.split('@')[0];
+  const joinDate = currentUser.metadata?.creationTime
+    ? new Date(currentUser.metadata.creationTime).toLocaleDateString('ar-IQ', {year:'numeric', month:'2-digit', day:'2-digit'})
+    : '—';
+  const memberId = currentUser.uid ? currentUser.uid.substring(0,8).toUpperCase() : '——';
+  const myProps = properties.filter(p => p.user_id === currentUser.uid).length;
+  const completion = currentUser.email ? 60 : 30;
+  // Simulated stats based on real props count
+  const adViews = myProps * Math.floor(Math.random()*200+100);
+  const acctViews = Math.floor(Math.random()*10+1);
+
+  el.innerHTML = `
+    <!-- Add listing promo -->
+    <div style="padding:1rem 1.2rem 0;">
+      <button onclick="closeProfilePanel();openModal()" style="
+        width:100%;padding:0.85rem;
+        background:linear-gradient(135deg,var(--gold),var(--gold2));
+        color:#0a0c10;border:none;border-radius:12px;
+        font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:800;
+        cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;
+        box-shadow:0 4px 16px rgba(201,168,76,0.25);">
+        ➕ أضف إعلان
+      </button>
+    </div>
+
+    <!-- Profile card -->
+    <div style="padding:1.4rem 1.2rem;">
+      <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem;">
+        <div style="flex:1;">
+          <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:0.1rem;">حسابي</div>
+          <div style="font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:900;">${name}</div>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-top:0.5rem;">
+            <span style="display:inline-flex;align-items:center;gap:0.3rem;font-size:0.75rem;color:var(--text-dim);">
+              👤 عضو منذ ${joinDate}
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:0.3rem;font-size:0.75rem;color:var(--text-dim);">
+              🪪 رقم العضوية ${memberId}
+            </span>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:0.6rem;">
+            <span style="font-size:0.82rem;"><b style="font-family:'Tajawal',sans-serif;">0</b> <span style="color:var(--text-dim);">المتابِعون</span></span>
+            <span style="font-size:0.82rem;"><b style="font-family:'Tajawal',sans-serif;">0</b> <span style="color:var(--text-dim);">المتابَعون</span></span>
+          </div>
+        </div>
+        <!-- Avatar -->
+        <div style="width:72px;height:72px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;overflow:hidden;">
+          👤
+        </div>
+      </div>
+
+      <!-- Upgrade to store -->
+      <div style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.3rem 0.8rem;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:100px;font-size:0.75rem;color:#2e7d32;font-weight:700;margin-bottom:1rem;cursor:pointer;" onclick="showNotif('🏪 ترقية الإشتراك — قريباً')">
+        ترقية الإشتراك إلى متجر
+      </div>
+
+      <!-- Verify + action buttons -->
+      <button onclick="showNotif('✅ ميزة التوثيق قريباً!')" style="
+        width:100%;padding:0.85rem;
+        background:linear-gradient(135deg,#1565c0,#1976d2);
+        color:#fff;border:none;border-radius:10px;
+        font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;
+        cursor:pointer;margin-bottom:0.6rem;display:flex;align-items:center;justify-content:center;gap:0.4rem;">
+        ✔ وثّق الآن
+      </button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1rem;">
+        <button onclick="showNotif('📋 السيرة الذاتية — قريباً')" style="padding:0.7rem;background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;">تعديل السيرة الذاتية</button>
+        <button onclick="showNotif('👁️ عرض على السوق — قريباً')" style="padding:0.7rem;background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;">مشاهدة على السوق المفتوح</button>
+      </div>
+
+      <!-- Account type + rating -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;">
+        <div style="border:1px solid var(--border);border-radius:12px;padding:0.9rem;">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:0.1rem;">عضو مجاني</div>
+          <div style="font-size:0.72rem;color:var(--text-dim);">نوع الحساب</div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:12px;padding:0.9rem;cursor:pointer;" onclick="showNotif('⭐ التقييم — قريباً')">
+          <div style="display:flex;align-items:center;gap:0.3rem;">
+            <span style="color:#f59e0b;font-size:1rem;">⭐</span>
+            <span style="font-size:0.82rem;font-weight:700;">لا يوجد تقييم</span>
+          </div>
+          <div style="font-size:0.72rem;color:#1976d2;margin-top:0.1rem;">تقييم حسابي</div>
+        </div>
+      </div>
+
+      <!-- Completion bar -->
+      <div style="margin-bottom:1.2rem;">
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.4rem;">
+          <span style="color:var(--text-dim);">نسبة إتمام الملف الشخصي</span>
+          <span style="color:var(--gold);font-weight:700;">${completion}.0%</span>
+        </div>
+        <div style="height:7px;background:var(--border);border-radius:10px;overflow:hidden;">
+          <div style="height:100%;width:${completion}%;background:#4caf50;border-radius:10px;transition:width 0.6s ease;"></div>
+        </div>
+      </div>
+
+      <!-- Tabs عمودية -->
+      <div id="profile-tabs-list" style="display:flex;flex-direction:column;gap:0.3rem;margin-bottom:1rem;">
+        ${['الملخص','التقييم','تعديل حسابي','تعديل متجري','الملفات'].map((t,i)=>`
+          <button onclick="switchProfileTab(this,'${t}')" style="
+            width:100%;padding:0.75rem 1rem;border:none;border-radius:10px;
+            font-family:'Cairo',sans-serif;font-size:0.9rem;font-weight:700;
+            cursor:pointer;text-align:right;transition:all 0.18s;
+            background:${i===0?'rgba(25,118,210,0.10)':'transparent'};
+            color:${i===0?'#1976d2':'var(--text-mid)'};
+            border-right:3px solid ${i===0?'#1976d2':'transparent'};">${t}</button>`).join('')}
+      </div>
+
+      <!-- Tab content -->
+      <div id="profile-tab-content">
+        <div style="font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:800;margin-bottom:0.8rem;">ملخص الحساب</div>
+        <div style="font-size:0.85rem;color:var(--text-dim);line-height:1.7;">لا توجد سيرة ذاتية بعد</div>
+      </div>
+    </div>
+
+    <!-- Stats section -->
+    <div style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.4rem 1.2rem;margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem;">
+        <div>
+          <div style="font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:900;">إحصائيات الحساب</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);">الإحصائيات منذ إنشاء الحساب</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem;">
+        <div style="border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center;background:#fff;">
+          <div style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;">${acctViews}</div>
+          <div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.3rem;">ⓘ مشاهدات الحساب</div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center;background:#fff;">
+          <div style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;">${myProps > 0 ? adViews : 0}</div>
+          <div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.3rem;">ⓘ مشاهدات الإعلانات</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center;background:#fff;margin-bottom:1rem;">
+        <div style="font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;">0</div>
+        <div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.3rem;">ⓘ مشاهدات السيرة الذاتية</div>
+      </div>
+      <button onclick="showNotif('📊 إحصائيات تفصيلية — قريباً')" style="
+        width:100%;padding:0.85rem;
+        background:linear-gradient(135deg,#1565c0,#1976d2);
+        color:#fff;border:none;border-radius:12px;
+        font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;">
+        عرض إحصائيات الحساب
+      </button>
+    </div>
+
+    <!-- Menu items -->
+    <div style="padding:1rem 1.2rem;">
+      <div class="pmenu-section-title">إعلاناتي</div>
+      <button class="pmenu-item" onclick="closeProfilePanel();document.getElementById('listings').scrollIntoView({behavior:'smooth'})">
+        <span class="pmenu-icon">🏠</span> إعلاناتي العقارية <span style="background:var(--gold-dim);color:var(--gold);border-radius:20px;padding:1px 8px;font-size:0.72rem;font-weight:700;margin-right:auto;">${myProps}</span>
+        <span class="pmenu-arrow">›</span>
+      </button>
+      <button class="pmenu-item" onclick="closeProfilePanel();openModal()">
+        <span class="pmenu-icon">➕</span> أضف إعلان جديد
+        <span class="pmenu-arrow">›</span>
+      </button>
+      <div class="pmenu-section-title" style="margin-top:1rem;">الحساب</div>
+      <button class="pmenu-item" onclick="showNotif('⚙️ قريباً — إعدادات الحساب')">
+        <span class="pmenu-icon">⚙️</span> إعدادات الحساب
+        <span class="pmenu-arrow">›</span>
+      </button>
+      <button class="pmenu-item" onclick="showNotif('🔔 قريباً — الإشعارات')">
+        <span class="pmenu-icon">🔔</span> الإشعارات
+        <span class="pmenu-arrow">›</span>
+      </button>
+      <button class="pmenu-item" onclick="doLogout()" style="color:#cc3333;">
+        <span class="pmenu-icon">🚪</span> تسجيل الخروج
+        <span class="pmenu-arrow">›</span>
+      </button>
+    </div>`;
+}
+
+function switchProfileTab(btn, tab) {
+  document.querySelectorAll('#profile-tabs-list button').forEach(b => {
+    b.style.color = 'var(--text-mid)';
+    b.style.background = 'transparent';
+    b.style.borderRight = '3px solid transparent';
+  });
+  btn.style.color = '#1976d2';
+  btn.style.background = 'rgba(25,118,210,0.10)';
+  btn.style.borderRight = '3px solid #1976d2';
+
+  if(tab === 'تعديل حسابي') {
+    renderEditAccountTab();
+  } else if(tab === 'التقييم') {
+    renderRatingTab();
+  } else {
+    document.getElementById('profile-tab-content').innerHTML = `
+      <div style="font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:800;margin-bottom:0.8rem;">${tab}</div>
+      <div style="font-size:0.85rem;color:var(--text-dim);line-height:1.7;">لا توجد بيانات لهذا القسم بعد</div>`;
+  }
+}
+
+// ===== RATING SYSTEM =====
+function getPropRating(propId) {
+  try { const r=localStorage.getItem('amoona_prating_'+propId); return r?JSON.parse(r):{avg:0,count:0,ratings:[]}; }
+  catch(e){return{avg:0,count:0,ratings:[]};}
+}
+function getAcctRating(userId) {
+  try { const r=localStorage.getItem('amoona_urating_'+userId); return r?JSON.parse(r):{avg:0,count:0,ratings:[]}; }
+  catch(e){return{avg:0,count:0,ratings:[]};}
+}
+function renderStarsDisplay(avg,count){
+  if(count===0) return `<span style="color:var(--text-dim);font-size:0.75rem;">لا يوجد تقييم</span>`;
+  let stars='';
+  for(let i=1;i<=5;i++) stars+=`<span style="color:${i<=Math.round(avg)?'#f59e0b':'#ddd'};font-size:0.95rem;">★</span>`;
+  return `${stars}<span style="font-size:0.74rem;color:var(--text-dim);margin-right:2px;">${avg.toFixed(1)} (${count})</span>`;
+}
+let ratingTarget=null, selectedStars=0;
+function openRatingModal(type,id,title){
+  ratingTarget={type,id,title};
+  selectedStars=0;
+  const data=type==='prop'?getPropRating(id):getAcctRating(id);
+  const raterKey=currentUser?currentUser.uid:('guest_'+navigator.userAgent.length%9999);
+  const prev=data.ratings.find(r=>r.rater===raterKey);
+  document.getElementById('rating-modal-title').textContent=title;
+  document.getElementById('rating-modal-type').textContent=type==='prop'?'🏠 تقييم العقار':'👤 تقييم البائع';
+  document.getElementById('rating-comment').value=prev?prev.comment:'';
+  document.getElementById('rating-existing').textContent=prev?`✏️ تقييمك السابق: ${prev.stars} نجوم — سيتم تحديثه`:'';
+  selectedStars=prev?prev.stars:0;
+  const row=document.getElementById('rating-stars-row');
+  row.innerHTML=[1,2,3,4,5].map(i=>`<button class="rate-star" onmouseover="hoverStar(${i})" onmouseout="unhoverStar()" onclick="selectStar(${i})" style="font-size:2.4rem;background:none;border:none;cursor:pointer;color:#ccc;transition:all 0.15s;line-height:1;">☆</button>`).join('');
+  renderModalStars(selectedStars);
+  const ov=document.getElementById('rating-overlay');
+  ov.style.opacity='1'; ov.style.pointerEvents='all';
+}
+function closeRatingModal(){
+  const ov=document.getElementById('rating-overlay');
+  ov.style.opacity='0'; ov.style.pointerEvents='none';
+  ratingTarget=null;
+}
+function renderModalStars(val){
+  document.querySelectorAll('.rate-star').forEach((s,i)=>{
+    s.textContent=i<val?'★':'☆';
+    s.style.color=i<val?'#f59e0b':'#ccc';
+  });
+}
+function hoverStar(v){renderModalStars(v);}
+function unhoverStar(){renderModalStars(selectedStars);}
+function selectStar(v){selectedStars=v;renderModalStars(v);}
+function submitRating(){
+  if(!selectedStars){showNotif('⚠️ اختر عدد النجوم أولاً');return;}
+  if(!ratingTarget)return;
+  const comment=document.getElementById('rating-comment').value.trim();
+  const raterKey=currentUser?currentUser.uid:('guest_'+Math.random().toString(36).slice(2,8));
+  const raterName=currentUser?currentUser.email.split('@')[0]:'زائر';
+  const key=ratingTarget.type==='prop'?'amoona_prating_'+ratingTarget.id:'amoona_urating_'+ratingTarget.id;
+  let data;
+  try{data=JSON.parse(localStorage.getItem(key))||{avg:0,count:0,ratings:[]};}
+  catch(e){data={avg:0,count:0,ratings:[]};}
+  data.ratings=data.ratings.filter(r=>r.rater!==raterKey);
+  data.ratings.push({rater:raterKey,raterName,stars:selectedStars,comment,date:new Date().toLocaleDateString('ar')});
+  data.count=data.ratings.length;
+  data.avg=data.ratings.reduce((s,r)=>s+r.stars,0)/data.count;
+  localStorage.setItem(key,JSON.stringify(data));
+  closeRatingModal();
+  showNotif(`⭐ تم تسجيل تقييمك: ${selectedStars} نجوم — شكراً!`);
+  renderCards();
+}
+
+function renderRatingTab() {
+  if(!currentUser){
+    document.getElementById('profile-tab-content').innerHTML=`<div style="text-align:center;padding:2rem 1rem;"><div style="font-size:2rem;margin-bottom:0.8rem;">⭐</div><div style="font-size:0.85rem;color:var(--text-dim);">يجب تسجيل الدخول لعرض التقييمات</div></div>`;
+    return;
+  }
+  const uid=currentUser.uid;
+  const data=getAcctRating(uid);
+  const reviewsHtml=data.ratings.length===0
+    ?`<div style="text-align:center;padding:1.5rem 0;font-size:0.85rem;color:var(--text-dim);">لا يوجد تقييمات بعد</div>`
+    :data.ratings.slice().reverse().map(r=>`
+      <div style="border:1px solid var(--border);border-radius:12px;padding:0.9rem;margin-bottom:0.75rem;background:#fff;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+          <div style="font-size:0.82rem;font-weight:700;">👤 ${r.raterName}</div>
+          <div style="font-size:0.72rem;color:var(--text-dim);">${r.date}</div>
+        </div>
+        <div style="margin-bottom:0.4rem;">${[1,2,3,4,5].map(i=>`<span style="color:${i<=r.stars?'#f59e0b':'#ddd'};font-size:1rem;">★</span>`).join('')}</div>
+        ${r.comment?`<div style="font-size:0.83rem;color:var(--text-mid);line-height:1.5;">${r.comment}</div>`:''}
+      </div>`).join('');
+  document.getElementById('profile-tab-content').innerHTML=`
+    <div style="background:var(--surface2);border-radius:14px;padding:1.2rem;margin-bottom:1rem;text-align:center;border:1px solid var(--border);">
+      <div style="font-family:'Tajawal',sans-serif;font-size:2.5rem;font-weight:900;color:var(--gold);">${data.count>0?data.avg.toFixed(1):'—'}</div>
+      <div style="display:flex;justify-content:center;gap:0.2rem;margin:0.3rem 0;">
+        ${[1,2,3,4,5].map(i=>`<span style="color:${i<=Math.round(data.avg)?'#f59e0b':'#ddd'};font-size:1.4rem;">★</span>`).join('')}
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-dim);">${data.count} تقييم</div>
+    </div>
+    <button onclick="closeProfilePanel();openRatingModal('user','${uid}','${currentUser.email.split('@')[0]}')" style="width:100%;padding:0.8rem;border-radius:12px;border:none;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0a0c10;font-family:'Cairo',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;margin-bottom:1rem;">⭐ اطلب تقييم حسابك</button>
+    <div style="font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:800;margin-bottom:0.75rem;">آراء المستخدمين</div>
+    ${reviewsHtml}`;
+}
+
+// ===== ACCOUNT EDIT =====
+function getAccountData() {
+  const uid = currentUser ? currentUser.uid : 'guest';
+  const saved = localStorage.getItem('amoona_acct_' + uid);
+  const defaults = { fullName: currentUser?currentUser.email.split('@')[0]:'', email: currentUser?currentUser.email:'', phone:'', gender:'', birthdate:'', hidePhone:false, showSold:true, accountType:'شخصي' };
+  return saved ? Object.assign(defaults, JSON.parse(saved)) : defaults;
+}
+function saveAccountData() {
+  if(!currentUser){showNotif('⚠️ يجب تسجيل الدخول أولاً');return;}
+  const data={
+    fullName:document.getElementById('ea-fullname').value.trim(),
+    email:document.getElementById('ea-email').value.trim(),
+    phone:document.getElementById('ea-phone').value.trim(),
+    gender:document.getElementById('ea-gender').value,
+    birthdate:document.getElementById('ea-birth').value,
+    hidePhone:document.getElementById('ea-hidephone').checked,
+    showSold:document.getElementById('ea-showsold').checked,
+    accountType:document.getElementById('ea-acctype').value
+  };
+  localStorage.setItem('amoona_acct_'+currentUser.uid, JSON.stringify(data));
+  const btn=document.querySelector('.nav-actions .btn-ghost');
+  if(btn&&data.fullName) btn.textContent='👤 '+data.fullName;
+  showNotif('✅ تم حفظ التغييرات بنجاح');
+}
+function renderEditAccountTab() {
+  const d=getAccountData();
+  const fields=[d.fullName,d.email,d.phone,d.gender,d.birthdate];
+  const pct=Math.round(fields.filter(f=>f&&f.trim()).length/fields.length*100);
+  document.getElementById('profile-tab-content').innerHTML=`
+    <div style="font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:900;margin-bottom:1rem;">معلومات الحساب</div>
+    <div style="background:var(--surface2);border-radius:10px;padding:0.75rem 1rem;margin-bottom:1.2rem;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.4rem;"><span style="color:var(--text-dim);">نسبة إتمام الملف</span><span style="color:#4caf50;font-weight:700;">${pct}%</span></div>
+      <div style="height:6px;background:var(--border);border-radius:10px;overflow:hidden;"><div style="height:100%;width:${pct}%;background:#4caf50;border-radius:10px;"></div></div>
+    </div>
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <div id="ea-avatar-preview" onclick="document.getElementById('ea-avatar-input').click()" style="width:82px;height:82px;border-radius:50%;background:var(--surface2);border:3px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 0.4rem;cursor:pointer;overflow:hidden;">
+        ${d.avatarDataUrl?`<img src="${d.avatarDataUrl}" style="width:100%;height:100%;object-fit:cover;">`:'👤'}
+      </div>
+      <input type="file" id="ea-avatar-input" accept="image/*" style="display:none;" onchange="previewAvatar(this)">
+      <div style="font-size:0.72rem;color:#1976d2;cursor:pointer;" onclick="document.getElementById('ea-avatar-input').click()">تغيير الصورة</div>
+    </div>
+    <div style="margin-bottom:0.9rem;"><label style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:0.35rem;">الاسم الكامل</label><input id="ea-fullname" type="text" value="${d.fullName}" placeholder="أدخل اسمك الكامل" style="width:100%;padding:0.65rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.9rem;color:var(--text);outline:none;"></div>
+    <div style="margin-bottom:0.9rem;"><label style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:0.35rem;">البريد الإلكتروني</label><input id="ea-email" type="email" value="${d.email}" placeholder="example@gmail.com" style="width:100%;padding:0.65rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.9rem;color:var(--text);outline:none;direction:ltr;text-align:left;"></div>
+    <div style="margin-bottom:0.9rem;"><label style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:0.35rem;">رقم الموبايل</label><div style="display:flex;gap:0.5rem;"><div style="display:flex;align-items:center;gap:0.4rem;padding:0.65rem 0.8rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-size:0.85rem;white-space:nowrap;">🇮🇶 +964</div><input id="ea-phone" type="tel" value="${d.phone}" placeholder="07XXXXXXXXX" style="flex:1;padding:0.65rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.9rem;color:var(--text);outline:none;direction:ltr;text-align:left;"></div></div>
+    <div style="margin-bottom:0.9rem;"><label style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:0.35rem;">الجنس</label><select id="ea-gender" style="width:100%;padding:0.65rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.9rem;color:var(--text);outline:none;"><option value="">حدد الجنس</option><option value="ذكر" ${d.gender==='ذكر'?'selected':''}>ذكر</option><option value="أنثى" ${d.gender==='أنثى'?'selected':''}>أنثى</option></select></div>
+    <div style="margin-bottom:0.9rem;"><label style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:0.35rem;">تاريخ الميلاد</label><input id="ea-birth" type="date" value="${d.birthdate}" style="width:100%;padding:0.65rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.9rem;color:var(--text);outline:none;direction:ltr;"></div>
+    <div style="margin-bottom:0.9rem;"><label style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:0.35rem;">كلمة المرور</label><div style="display:flex;gap:0.5rem;"><input type="password" value="••••••••••" disabled style="flex:1;padding:0.65rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.9rem;color:var(--text-dim);outline:none;"><button onclick="showNotif('🔒 تغيير كلمة السر — قريباً')" style="padding:0.65rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;color:var(--text-mid);white-space:nowrap;">تغيير</button></div></div>
+    <div style="margin-bottom:1.2rem;"><label style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:0.35rem;">نوع الحساب</label><select id="ea-acctype" style="width:100%;padding:0.65rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-family:'Cairo',sans-serif;font-size:0.88rem;color:var(--text);outline:none;"><option value="شخصي" ${d.accountType==='شخصي'?'selected':''}>استعمال شخصي — للأفراد</option><option value="تجاري" ${d.accountType==='تجاري'?'selected':''}>استعمال تجاري — للشركات والوكلاء</option></select></div>
+    <div style="font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:900;margin-bottom:0.8rem;border-top:1px solid var(--border);padding-top:1rem;">إعدادات الخصوصية</div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:0.9rem;border:1px solid var(--border);border-radius:12px;background:var(--surface2);margin-bottom:0.8rem;">
+      <div><div style="font-size:0.85rem;font-weight:700;margin-bottom:0.2rem;">إخفاء رقم الموبايل على ملفي الشخصي</div><div style="font-size:0.73rem;color:var(--text-dim);">يخفي هاتفك من صفحة الملف الشخصي</div></div>
+      <input type="checkbox" id="ea-hidephone" ${d.hidePhone?'checked':''} style="width:20px;height:20px;accent-color:#1976d2;flex-shrink:0;margin-top:2px;cursor:pointer;">
+    </div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:0.9rem;border:1px solid var(--border);border-radius:12px;background:var(--surface2);margin-bottom:1.2rem;">
+      <div><div style="font-size:0.85rem;font-weight:700;margin-bottom:0.2rem;">الإعلانات المباعة</div><div style="font-size:0.73rem;color:var(--text-dim);">عرض الإعلانات المباعة في صفحتك الشخصية</div></div>
+      <input type="checkbox" id="ea-showsold" ${d.showSold?'checked':''} style="width:20px;height:20px;accent-color:#1976d2;flex-shrink:0;margin-top:2px;cursor:pointer;">
+    </div>
+    <div style="display:flex;gap:0.75rem;">
+      <button onclick="saveAccountData()" style="flex:1;padding:0.85rem;border-radius:12px;border:none;background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;">حفظ التغييرات</button>
+      <button onclick="renderEditAccountTab()" style="padding:0.85rem 1.1rem;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text-mid);font-family:'Cairo',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;">إلغاء</button>
+    </div>`;
+}
+function previewAvatar(input){
+  if(!input.files||!input.files[0])return;
+  const reader=new FileReader();
+  reader.onload=(e)=>{
+    const url=e.target.result;
+    const uid=currentUser?currentUser.uid:'guest';
+    const ex=getAccountData(); ex.avatarDataUrl=url;
+    localStorage.setItem('amoona_acct_'+uid,JSON.stringify(ex));
+    document.getElementById('ea-avatar-preview').innerHTML=`<img src="${url}" style="width:100%;height:100%;object-fit:cover;">`;
+    showNotif('✅ تم تحديث الصورة');
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// ===== CHAT PANEL =====
+function openChatPanel() {
+  renderChatList();
+  document.getElementById('chat-panel').classList.add('open');
+  document.getElementById('panel-backdrop').classList.add('open');
+}
+function closeChatPanel() {
+  document.getElementById('chat-panel').classList.remove('open');
+  document.getElementById('panel-backdrop').classList.remove('open');
+}
+function activateCF(btn) {
+  document.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function closePanels() {
+  closeProfilePanel();
+  closeChatPanel();
+}
+
+// ===== RENDER CHAT LIST في panel الرسائل =====
+function renderChatList() {
+  const empty = document.getElementById('chat-empty');
+  const list = document.getElementById('chat-list');
+
+  // اجمع كل المحادثات التي فيها رسائل
+  const convIds = Object.keys(icMessages).filter(id => icMessages[id] && icMessages[id].length > 0);
+
+  if(convIds.length === 0) {
+    empty.style.display = '';
+    if(list) list.innerHTML = '';
+    return;
+  }
+  empty.style.display = 'none';
+
+  // ابنِ قائمة المحادثات
+  const html = convIds.map(id => {
+    const p = properties.find(x => String(x.id) === String(id));
+    const msgs = icMessages[id];
+    const last = msgs[msgs.length - 1];
+    const lastText = last.text.length > 38 ? last.text.substring(0,38)+'...' : last.text;
+    const unread = msgs.filter(m => m.type === 'seller' && !m.read).length;
+    const propName = p ? `${p.type} في ${p.area}، ${p.city}` : 'عقار';
+    const propEmoji = p ? (p.emoji || '🏠') : '🏠';
+    const price = p ? formatPrice(p.price) : '';
+    return `
+      <div onclick="openInnerChatFromPanel(${id})" style="
+        display:flex;align-items:center;gap:0.85rem;
+        padding:0.95rem 1rem;border-bottom:1px solid var(--border);
+        cursor:pointer;transition:background 0.18s;background:#fff;"
+        onmouseover="this.style.background='var(--surface)'"
+        onmouseout="this.style.background='#fff'">
+        <div style="
+          width:48px;height:48px;border-radius:12px;
+          background:var(--gold-dim);border:1px solid rgba(201,168,76,0.2);
+          display:flex;align-items:center;justify-content:center;
+          font-size:1.5rem;flex-shrink:0;">${propEmoji}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:0.88rem;color:var(--text);
+            white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:0.15rem;">${propName}</div>
+          <div style="font-size:0.78rem;color:var(--text-dim);
+            white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            ${last.type==='user'?'أنت: ':'البائع: '}${lastText}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem;flex-shrink:0;">
+          <div style="font-size:0.72rem;color:var(--text-dim);">الآن</div>
+          ${unread > 0 ? `<div style="
+            width:20px;height:20px;border-radius:50%;
+            background:var(--gold);color:#0a0c10;
+            font-size:0.7rem;font-weight:800;
+            display:flex;align-items:center;justify-content:center;">${unread}</div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+
+  if(!list) {
+    // إنشاء عنصر القائمة إذا لم يكن موجوداً
+    const panel = document.getElementById('chat-panel');
+    const newList = document.createElement('div');
+    newList.id = 'chat-list';
+    newList.style.flex = '1';
+    newList.style.overflowY = 'auto';
+    // أضفه قبل chat-empty
+    panel.insertBefore(newList, empty);
+  }
+  document.getElementById('chat-list').innerHTML = html;
+}
+
+function openInnerChatFromPanel(propId) {
+  closeChatPanel();
+  setTimeout(() => openInnerChat(propId), 200);
+}
+
+// ===== BOTTOM NAV =====
+function setActiveNav(el) {
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+function scrollToTop() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+async function doLogout() {
+  const { auth, signOut } = window._fb;
+  await signOut(auth);
+  currentUser = null;
+  closeProfilePanel();
+  updateNavUser();
+  showNotif('👋 تم تسجيل الخروج');
+}
+
+// ===== OVERRIDE updateNavUser to also update bottom nav =====
+function updateNavUser() {
+  const btn = document.querySelector('.nav-actions .btn-ghost');
+  const bnavProfile = document.getElementById('bnav-profile');
+  if(currentUser) {
+    if(btn) { btn.textContent = '👤 ' + currentUser.email.split('@')[0]; btn.onclick = openProfilePanel; }
+    if(bnavProfile) bnavProfile.querySelector('.bnav-label').textContent = currentUser.email.split('@')[0].substring(0,6);
+  } else {
+    if(btn) { btn.textContent = 'دخول'; btn.onclick = openLogin; }
+    if(bnavProfile) bnavProfile.querySelector('.bnav-label').textContent = 'حسابي';
+  }
+}
+
+// ===== INNER CHAT =====
+let icPropId = null;
+const icMessages = {}; // store messages per property
+
+function openInnerChat(propId) {
+  const p = properties.find(x => x.id === propId);
+  if(!p) return;
+  icPropId = propId;
+
+  // Set header info
+  document.getElementById('ic-name').textContent = 'البائع · ' + p.phone;
+  document.getElementById('ic-avatar').textContent = p.emoji || '🏠';
+  document.getElementById('ic-prop-label').textContent = p.type + ' في ' + p.area + '، ' + p.city;
+  document.getElementById('ic-prop-price').textContent = formatPrice(p.price);
+
+  // WhatsApp link
+  const waNum = '964' + p.phone.replace(/^0/,'').replace(/\s/g,'').replace('XX','00');
+  document.getElementById('ic-wa-link').href = 'https://wa.me/' + waNum;
+
+  // Render saved messages or default greeting
+  markChatRead(propId);
+  renderIcMessages();
+
+  // Open overlay
+  const overlay = document.getElementById('inner-chat-overlay');
+  const box = document.getElementById('inner-chat-box');
+  overlay.style.opacity = '1';
+  overlay.style.pointerEvents = 'all';
+  box.style.transform = 'translateY(0)';
+
+  // Focus input
+  setTimeout(() => document.getElementById('ic-input').focus(), 300);
+}
+
+function closeInnerChat(e) {
+  if(e && e.target !== document.getElementById('inner-chat-overlay')) return;
+  const overlay = document.getElementById('inner-chat-overlay');
+  const box = document.getElementById('inner-chat-box');
+  box.style.transform = 'translateY(100%)';
+  overlay.style.opacity = '0';
+  setTimeout(() => { overlay.style.pointerEvents = 'none'; }, 300);
+}
+
+function renderIcMessages() {
+  const msgs = icMessages[icPropId] || [];
+  const container = document.getElementById('ic-messages');
+  const defaultGreeting = `
+    <div style="align-self:flex-start;max-width:80%;">
+      <div style="background:var(--surface);border:1px solid var(--border);padding:0.6rem 0.9rem;border-radius:0 12px 12px 12px;font-size:0.88rem;line-height:1.5;color:var(--text);">
+        أهلاً! 👋 يشرفني استفسارك عن هذا العقار. كيف أقدر أساعدك؟
+      </div>
+      <div style="font-size:0.68rem;color:var(--text-dim);margin-top:0.2rem;padding-right:0.3rem;">البائع • الآن</div>
+    </div>`;
+  container.innerHTML = defaultGreeting + msgs.map(m => m.type === 'user'
+    ? `<div style="align-self:flex-end;max-width:80%;">
+        <div style="background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0c10;padding:0.6rem 0.9rem;border-radius:12px 0 12px 12px;font-size:0.88rem;line-height:1.5;font-weight:600;">${m.text}</div>
+        <div style="font-size:0.68rem;color:var(--text-dim);margin-top:0.2rem;text-align:left;padding-left:0.3rem;">أنت • الآن</div>
+       </div>`
+    : `<div style="align-self:flex-start;max-width:80%;">
+        <div style="background:var(--surface);border:1px solid var(--border);padding:0.6rem 0.9rem;border-radius:0 12px 12px 12px;font-size:0.88rem;line-height:1.5;color:var(--text);">${m.text}</div>
+        <div style="font-size:0.68rem;color:var(--text-dim);margin-top:0.2rem;padding-right:0.3rem;">البائع • الآن</div>
+       </div>`
+  ).join('');
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendMsg() {
+  const input = document.getElementById('ic-input');
+  const text = input.value.trim();
+  if(!text || !icPropId) return;
+  if(!icMessages[icPropId]) icMessages[icPropId] = [];
+  icMessages[icPropId].push({ type: 'user', text, read: true });
+  input.value = '';
+  renderIcMessages();
+  // Auto reply after 1.2s
+  setTimeout(() => {
+    const replies = [
+      'شكراً على تواصلك! سأرد عليك بأقرب وقت ممكن 🙏',
+      'أهلاً، الرجاء التواصل على رقم الهاتف للمزيد من التفاصيل 📞',
+      'نعم، العقار متاح! يمكنني ترتيب موعد معاينة متى تريد 🗓️',
+      'السعر قابل للتفاوض لمن يدفع كاش 💰',
+    ];
+    const reply = replies[Math.floor(Math.random() * replies.length)];
+    icMessages[icPropId].push({ type: 'seller', text: reply, read: false });
+    renderIcMessages();
+  }, 1200);
+}
+
+// علّم رسائل البائع كمقروءة عند فتح المحادثة
+function markChatRead(propId) {
+  if(icMessages[propId]) {
+    icMessages[propId].forEach(m => { if(m.type==='seller') m.read = true; });
+  }
+}
+
+function sendQuick(text) {
+  document.getElementById('ic-input').value = text;
+  sendMsg();
+}
+
+
+</script>
+
+</body>
+</html>
